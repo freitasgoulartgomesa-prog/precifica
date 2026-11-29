@@ -321,6 +321,92 @@ Abaixo de R$ 1,93 cada (custo ÷ 0,95) você não paga nem o material e as suas 
 <p><b>Quanto vale a minha hora?</b> Divida quanto quer ganhar no mês pelas horas que trabalha. Ex.: R$ 2.000 ÷ 120 h ≈ R$ 16,67 por hora.</p>
 <h2>Outras calculadoras</h2>
 <p><a href="/precifica/pao-de-mel/">Preço de pão de mel</a> · <a href="/precifica/trufa/">Preço de trufa</a> · <a href="/precifica/cesta-de-natal/">Preço de cesta de Natal</a></p>"""),
+ dict(slug="salpicao",title="Quanto cobrar por salpicão: calculadora grátis",
+  desc="Vai vender salpicão para a ceia de Natal? Calcule o preço do pote e do quilo: frango, maionese, batata palha, pote, gás, seu tempo e taxas. Grátis.",
+  h1="Quanto cobrar por salpicão de Natal?",
+  sub="Salpicão é um dos pratos mais encomendados para a ceia. Preencha os custos de <b>uma leva</b> e quantos potes ela rende. No exemplo, o pote de 500 g sai por <b>R$ 24,67</b> (o quilo por R$ 49,33).",
+  lab=["Ingredientes da leva<small>frango, maionese, batata palha, cenoura, milho, ervilha, uva passa, maçã, salsão</small>","Potes com tampa e etiquetas","Gás para cozinhar o frango","Potes que a leva rende"],
+  vals=[125,10,5,10,3,15,5,20],
+  art="""<h2>Exemplo resolvido: 5 kg de salpicão em 10 potes</h2>
+<p>Os números abaixo são os que já vêm preenchidos na calculadora. São um <b>exemplo</b> com preços de mercado comuns (estimativa nossa): troque pelos valores das suas notas.</p>
+<ul>
+<li><b>Ingredientes:</b> R$ 125,00 (2 kg de peito de frango R$ 40,00; 1 kg de maionese R$ 20,00; 1 kg de batata palha R$ 30,00; legumes, frutas, uva passa e temperos R$ 35,00).</li>
+<li><b>Rendimento:</b> 10 potes de 500 g (5 kg).</li>
+<li><b>Embalagem:</b> pote de 500 ml com tampa e etiqueta a R$ 1,00 = R$ 10,00. <b>Gás:</b> R$ 5,00.</li>
+<li><b>Tempo:</b> 3 h de trabalho (cozinhar e desfiar o frango, picar, misturar, embalar), a R$ 15 por hora = R$ 45,00.</li>
+<li><b>Taxa da maquininha:</b> 5%. <b>Lucro do negócio:</b> 20%.</li>
+</ul>
+<p><b>A conta por pote:</b> material = (125,00 + 10,00 + 5,00) ÷ 10 = R$ 14,00; tempo = 45,00 ÷ 10 = R$ 4,50; custo = R$ 18,50.<br>
+Preço = 18,50 ÷ (1 − 0,05 − 0,20) = 18,50 ÷ 0,75 = <b>R$ 24,67 o pote de 500 g</b>, ou <b>R$ 49,33 o quilo</b>.<br>
+Abaixo de R$ 19,47 o pote (18,50 ÷ 0,95) você não paga nem o material e as suas horas depois da taxa.</p>
+<h2>Batata palha à parte</h2>
+<p>A batata palha murcha se ficar misturada muitas horas. Muita gente entrega num saquinho separado para o cliente pôr na hora: o saquinho entra no campo de embalagem.</p>
+<h2>Erros comuns</h2>
+<p><b>Contar o frango cru e esquecer que ele encolhe.</b> 2 kg de peito cru viram menos de 1,5 kg cozido e desfiado. Pese a leva pronta para saber o rendimento de verdade.</p>
+<p><b>Cobrar o pote e esquecer a entrega.</b> Na véspera de Natal a entrega demora mais: cobre à parte ou some no preço.</p>
+<p><b>Aceitar encomenda sem sinal.</b> Peça metade adiantada: se o cliente desistir em 24/12, você não fica com 5 kg de salpicão.</p>
+<h2>Perguntas frequentes</h2>
+<p><b>Quanto salpicão por pessoa na ceia?</b> Como acompanhamento, uns 100 a 150 g por pessoa: um pote de 500 g serve de 3 a 5 pessoas.</p>
+<p><b>Salpicão precisa de geladeira?</b> Sim, leva maionese. Entregue gelado e escreva na etiqueta a validade e "manter na geladeira".</p>
+<p><b>Quanto vale a minha hora?</b> Divida quanto quer ganhar no mês pelas horas que trabalha. Ex.: R$ 2.000 ÷ 120 h ≈ R$ 16,67 por hora.</p>
+<h2>Outras calculadoras</h2>
+<p><a href="/precifica/ceia-de-natal/">Quanto comprar para a ceia de Natal</a> · <a href="/precifica/pave/">Preço de pavê</a> · <a href="/precifica/rabanada/">Preço de rabanada</a></p>"""),
+ dict(slug="farofa-de-natal",title="Quanto cobrar por farofa de Natal: calculadora",
+  desc="Vai vender farofa para a ceia? Calcule o preço do pote e do quilo: farinha, bacon, linguiça, manteiga, pote, gás, seu tempo e taxas. Grátis.",
+  h1="Quanto cobrar por farofa de Natal?",
+  sub="Farofa caprichada sai muito em encomenda de ceia. Preencha os custos de <b>uma leva</b> e quantos potes ela rende. No exemplo, o pote de 300 g sai por <b>R$ 19,56</b> (o quilo por R$ 65,19).",
+  lab=["Ingredientes da leva<small>farinha, bacon, linguiça, manteiga, ovos, cebola, alho, uva passa, castanha, cheiro-verde</small>","Potes com tampa e etiquetas","Gás","Potes que a leva rende"],
+  vals=[130,12,4,12,2,15,5,20],
+  art="""<h2>Exemplo resolvido: 3,6 kg de farofa em 12 potes</h2>
+<p>Os números abaixo são os que já vêm preenchidos na calculadora. São um <b>exemplo</b> com preços de mercado comuns (estimativa nossa): troque pelos valores das suas notas.</p>
+<ul>
+<li><b>Ingredientes:</b> R$ 130,00 (2 kg de farinha de mandioca R$ 16,00; 1 kg de bacon R$ 35,00; 1 kg de linguiça calabresa R$ 28,00; 500 g de manteiga R$ 20,00; 12 ovos R$ 10,00; cebola, alho, uva passa, castanha e cheiro-verde R$ 21,00).</li>
+<li><b>Rendimento:</b> 12 potes de 300 g (3,6 kg).</li>
+<li><b>Embalagem:</b> pote com tampa e etiqueta a R$ 1,00 = R$ 12,00. <b>Gás:</b> R$ 4,00.</li>
+<li><b>Tempo:</b> 2 h de trabalho (picar, fritar, torrar, embalar), a R$ 15 por hora = R$ 30,00.</li>
+<li><b>Taxa da maquininha:</b> 5%. <b>Lucro do negócio:</b> 20%.</li>
+</ul>
+<p><b>A conta por pote:</b> material = (130,00 + 12,00 + 4,00) ÷ 12 = R$ 12,17; tempo = 30,00 ÷ 12 = R$ 2,50; custo = R$ 14,67.<br>
+Preço = 14,67 ÷ (1 − 0,05 − 0,20) = 14,67 ÷ 0,75 = <b>R$ 19,56 o pote de 300 g</b>, ou <b>R$ 65,19 o quilo</b>.<br>
+Abaixo de R$ 15,44 o pote (14,67 ÷ 0,95) você não paga nem o material e as suas horas depois da taxa.</p>
+<h2>Erros comuns</h2>
+<p><b>Esquecer que o bacon e a linguiça encolhem.</b> Fritos, perdem gordura e peso. Pese a leva pronta para saber quantos potes ela rende de verdade.</p>
+<p><b>Usar o mesmo preço para farofa simples e farofa com castanha.</b> Castanha e uva passa encarecem rápido: faça uma conta para cada versão.</p>
+<p><b>Aceitar encomenda sem sinal.</b> Peça metade adiantada: na véspera de Natal não dá para ficar com potes parados.</p>
+<h2>Perguntas frequentes</h2>
+<p><b>Quanta farofa por pessoa na ceia?</b> Como acompanhamento, uns 50 a 80 g por pessoa: um pote de 300 g serve de 4 a 6 pessoas.</p>
+<p><b>Quanto tempo a farofa dura?</b> Bem fechada e longe da umidade, alguns dias. Escreva na etiqueta a data de preparo e a validade que você garante.</p>
+<p><b>Quanto vale a minha hora?</b> Divida quanto quer ganhar no mês pelas horas que trabalha. Ex.: R$ 2.000 ÷ 120 h ≈ R$ 16,67 por hora.</p>
+<h2>Outras calculadoras</h2>
+<p><a href="/precifica/ceia-de-natal/">Quanto comprar para a ceia de Natal</a> · <a href="/precifica/salpicao/">Preço de salpicão</a> · <a href="/precifica/rabanada/">Preço de rabanada</a></p>"""),
+ dict(slug="pernil-assado",title="Quanto cobrar por pernil assado: calculadora",
+  desc="Vai vender pernil assado para o Natal? Calcule o preço do pernil inteiro e do quilo: carne, tempero, bandeja, gás do forno, seu tempo e taxas.",
+  h1="Quanto cobrar por pernil assado?",
+  sub="Pernil assado é um dos pratos mais encomendados para a ceia. Preencha os custos de <b>uma fornada</b> e quantos pernis ela rende. No exemplo, o pernil de ~6 kg sai por <b>R$ 256,00</b> (cerca de R$ 60,95 o quilo assado).",
+  lab=["Ingredientes da fornada<small>pernil suíno com osso, alho, cebola, limão, laranja, sal, ervas, azeite</small>","Bandejas de alumínio, papel-alumínio e etiquetas","Gás do forno","Pernis que a fornada rende"],
+  vals=[300,24,15,2,3,15,5,20],
+  art="""<h2>Exemplo resolvido: 2 pernis de 6 kg</h2>
+<p>Os números abaixo são os que já vêm preenchidos na calculadora. São um <b>exemplo</b> com preços de mercado comuns (estimativa nossa): troque pelos valores das suas notas.</p>
+<ul>
+<li><b>Ingredientes:</b> R$ 300,00 (2 pernis suínos com osso de 6 kg a R$ 22,00 o quilo = R$ 264,00; alho, cebola, limão, laranja, sal, ervas e azeite R$ 36,00).</li>
+<li><b>Rendimento:</b> 2 pernis. Cada um perde cerca de 30% no forno: de 6 kg cru sai uns 4,2 kg assado.</li>
+<li><b>Embalagem:</b> bandeja grande de alumínio, papel-alumínio e etiqueta a R$ 12,00 = R$ 24,00. <b>Gás:</b> forno ligado umas 4 a 5 horas, R$ 15,00.</li>
+<li><b>Tempo:</b> 3 h de trabalho (temperar na véspera, assar, regar, desossar se o cliente pedir, embalar), a R$ 15 por hora = R$ 45,00.</li>
+<li><b>Taxa da maquininha:</b> 5%. <b>Lucro do negócio:</b> 20%.</li>
+</ul>
+<p><b>A conta por pernil:</b> material = (300,00 + 24,00 + 15,00) ÷ 2 = R$ 169,50; tempo = 45,00 ÷ 2 = R$ 22,50; custo = R$ 192,00.<br>
+Preço = 192,00 ÷ (1 − 0,05 − 0,20) = 192,00 ÷ 0,75 = <b>R$ 256,00 o pernil</b>, ou cerca de <b>R$ 60,95 o quilo assado</b> (256,00 ÷ 4,2).<br>
+Abaixo de R$ 202,11 o pernil (192,00 ÷ 0,95) você não paga nem o material e as suas horas depois da taxa.</p>
+<h2>Erros comuns</h2>
+<p><b>Cobrar pelo peso cru.</b> O cliente recebe o pernil assado, que pesa uns 30% menos. Se vender por quilo, pese depois de assar.</p>
+<p><b>Esquecer o gás do forno.</b> São horas de forno ligado: numa fornada grande isso pesa no custo.</p>
+<p><b>Comprar a carne sem sinal.</b> O pernil é o item mais caro. Peça metade adiantada antes de ir ao açougue.</p>
+<h2>Perguntas frequentes</h2>
+<p><b>Quanto pernil por pessoa na ceia?</b> Com outros pratos na mesa, uns 300 a 400 g de pernil cru (com osso) por pessoa: um pernil de 6 kg serve de 15 a 20 pessoas.</p>
+<p><b>Vale vender pernil desossado ou fatiado?</b> Dá mais trabalho e o peso cai: some essas horas e cobre mais caro pelo pernil pronto para servir.</p>
+<p><b>Quanto vale a minha hora?</b> Divida quanto quer ganhar no mês pelas horas que trabalha. Ex.: R$ 2.000 ÷ 120 h ≈ R$ 16,67 por hora.</p>
+<h2>Outras calculadoras</h2>
+<p><a href="/precifica/ceia-de-natal/">Quanto comprar para a ceia de Natal</a> · <a href="/precifica/farofa-de-natal/">Preço de farofa de Natal</a> · <a href="/precifica/salpicao/">Preço de salpicão</a></p>"""),
  dict(slug="bolo-de-pote",title="Quanto cobrar por bolo de pote: calculadora grátis",
   desc="Calcule o preço do bolo de pote: massa, recheio, pote, colher, gás, seu tempo e taxas. Grátis e sem cadastro.",
   h1="Quanto cobrar por bolo de pote?",
@@ -545,7 +631,7 @@ SOBRE_BODY=f"""<body>
 <h2>Use no seu site ou blog</h2>
 <p>Tem um blog de receitas, uma loja ou um site de artesanato? Pode colocar uma calculadora do Precifica nele, de graça. Escolha a calculadora, copie o código e cole no seu site (no WordPress, use o bloco "HTML personalizado").</p>
 <label><span>Calculadora</span><select id="embSel" style="padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-size:1rem;max-width:200px">
-<option value="">Calculadora geral de preço</option><option value="brigadeiro/">Brigadeiro</option><option value="bolo-de-pote/">Bolo de pote</option><option value="panetone/">Panetone</option><option value="cesta-de-natal/">Cesta de Natal</option><option value="croche/">Crochê</option><option value="bijuteria/">Bijuteria</option><option value="shopee/">Shopee</option><option value="quantos-salgados/">Salgados para festa</option><option value="docinhos-e-bolo/">Doces e bolo para festa</option><option value="festa-de-ano-novo/">Festa de Ano Novo</option><option value="ceia-de-natal/">Ceia de Natal</option><option value="pave/">Pavê de Natal</option><option value="rabanada/">Rabanada</option><option value="pao-de-mel/">Pão de mel</option><option value="trufa/">Trufa</option><option value="biscoito-de-natal/">Biscoito de Natal</option>
+<option value="">Calculadora geral de preço</option><option value="brigadeiro/">Brigadeiro</option><option value="bolo-de-pote/">Bolo de pote</option><option value="panetone/">Panetone</option><option value="cesta-de-natal/">Cesta de Natal</option><option value="croche/">Crochê</option><option value="bijuteria/">Bijuteria</option><option value="shopee/">Shopee</option><option value="quantos-salgados/">Salgados para festa</option><option value="docinhos-e-bolo/">Doces e bolo para festa</option><option value="festa-de-ano-novo/">Festa de Ano Novo</option><option value="ceia-de-natal/">Ceia de Natal</option><option value="pave/">Pavê de Natal</option><option value="rabanada/">Rabanada</option><option value="pao-de-mel/">Pão de mel</option><option value="trufa/">Trufa</option><option value="biscoito-de-natal/">Biscoito de Natal</option><option value="salpicao/">Salpicão</option><option value="farofa-de-natal/">Farofa de Natal</option><option value="pernil-assado/">Pernil assado</option>
 </select></label>
 <textarea id="embCod" readonly rows="5" style="width:100%;margin-top:8px;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:13px/1.4 ui-monospace,Consolas,monospace"></textarea>
 <div class="btns"><button type="button" onclick="copiarEmb()">Copiar código</button><span id="embOk" class="good" style="align-self:center"></span></div>
@@ -1019,7 +1105,7 @@ CEIA_BODY=f"""<body>
 <p><b>Quanto de carne por pessoa na ceia de Natal?</b> De 150 a 250 g de carne servida por adulto, somando todas as carnes. Ave inteira com osso pede mais.</p>
 <p><b>Quanto de arroz para 20 pessoas?</b> 20 × 50 g = 1 kg de arroz cru.</p>
 <p><b>Quanto custa uma ceia de Natal por pessoa?</b> No exemplo, cerca de R$ 29 por pessoa. Muda muito com a carne e a bebida: troque os preços e veja na hora.</p>
-<p><b>Vai vender doces ou pratos de Natal?</b> Use a <a href="/precifica/">calculadora de preço</a> para cobrar sem prejuízo, ou as de <a href="/precifica/panetone/">panetone</a>, <a href="/precifica/pave/">pavê</a> e <a href="/precifica/rabanada/">rabanada</a>.</p>
+<p><b>Vai vender doces ou pratos de Natal?</b> Use a <a href="/precifica/">calculadora de preço</a> para cobrar sem prejuízo, ou as de <a href="/precifica/panetone/">panetone</a>, <a href="/precifica/pave/">pavê</a>, <a href="/precifica/rabanada/">rabanada</a>, <a href="/precifica/salpicao/">salpicão</a>, <a href="/precifica/farofa-de-natal/">farofa</a> e <a href="/precifica/pernil-assado/">pernil assado</a>.</p>
 <h2>Outras calculadoras</h2>
 <p><a href="/precifica/festa-de-ano-novo/">Festa de Ano Novo</a> · <a href="/precifica/cesta-de-natal/">Preço de cesta de Natal</a> · <a href="/precifica/panetone/">Preço de panetone caseiro</a></p>
 </article>
