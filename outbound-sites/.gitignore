@@ -1,0 +1,9 @@
+# Dados reais de leads (telefones de terceiros) NUNCA vão para o git — este repo pode ser público.
+crm/leads.csv
+crm/state.json
+crm/sent_log.jsonl
+crm/outbox.log
+dist/
+node_modules/
+APROVADO.flag
+.env
