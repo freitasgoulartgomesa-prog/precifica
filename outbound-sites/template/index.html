@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{NOME}} — {{CIDADE}}</title>
 <meta name="description" content="{{NOME}} em {{CIDADE}}. Nota {{NOTA}} no Google. Agende pelo WhatsApp.">
-<meta name="robots" content="noindex, nofollow"><!-- prévia: sai do ar após 48h; o site final remove esta linha -->
+<meta name="robots" content="noindex, nofollow">
 <link rel="stylesheet" href="style.css">
 <script type="application/ld+json">{{JSONLD}}</script>
 </head>
 <body class="bg-neutral-50 text-neutral-900 antialiased">
 
 <div class="bg-amber-100 px-4 py-2 text-center text-xs text-amber-900">
-  Prévia de demonstração · fotos ilustrativas · disponível até {{EXPIRA}}
+  Prévia de demonstração · fotos ilustrativas · fica no ar por 48 horas
 </div>
 
 <header class="bg-neutral-900 text-white">
@@ -20,7 +20,7 @@
     <p class="text-sm uppercase tracking-widest text-amber-400">{{CIDADE}}</p>
     <h1 class="mt-3 text-4xl font-extrabold sm:text-5xl">{{NOME}}</h1>
     <p class="mt-4 inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-sm">
-      <span class="text-amber-400">★</span> {{NOTA}} no Google · {{N_AVALIACOES}} avaliações
+      <span class="text-amber-400">★</span> {{NOTA}} no Google Maps · {{N_AVALIACOES}} avaliações
     </p>
     <div class="mt-8">
       <a href="https://wa.me/{{WHATSAPP}}?text={{WA_TEXT}}" class="inline-block rounded-xl bg-green-500 px-8 py-4 text-lg font-bold text-white shadow-lg hover:bg-green-600">Agendar pelo WhatsApp</a>
@@ -29,11 +29,12 @@
 </header>
 
 <main class="mx-auto max-w-3xl space-y-14 px-5 py-14">
+  <!--IF:SERVICOS-->
   <section aria-labelledby="serv">
     <h2 id="serv" class="text-2xl font-bold">Serviços</h2>
     <div class="mt-5 grid gap-4 sm:grid-cols-2">{{SERVICOS}}</div>
-    <p class="mt-3 text-xs text-neutral-500">Valores: consulte pelo WhatsApp.</p>
   </section>
+  <!--/IF:SERVICOS-->
 
   <section aria-labelledby="galeria">
     <h2 id="galeria" class="text-2xl font-bold">Galeria</h2>
@@ -46,10 +47,12 @@
   </section>
 
   <section aria-labelledby="onde" class="grid gap-8 sm:grid-cols-2">
+    <!--IF:HORARIOS-->
     <div>
       <h2 id="onde" class="text-2xl font-bold">Horários</h2>
       <ul class="mt-4 space-y-2 text-sm">{{HORARIOS}}</ul>
     </div>
+    <!--/IF:HORARIOS-->
     <div>
       <h2 class="text-2xl font-bold">Onde estamos</h2>
       <p class="mt-4 text-sm">{{ENDERECO}}</p>

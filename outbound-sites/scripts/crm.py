@@ -13,9 +13,10 @@ COLUMNS = [
     "google_place_id", "maps_url", "nota", "n_avaliacoes", "instagram", "tem_site",
     "horarios_json", "servicos",
     "status",                    # ver STATUS
-    "data_envio",                # 1º contato enviado (ISO)
+    "data_envio",                # 1º contato (pedido de permissão) enviado (ISO)
+    "link_enviado_em",           # quando o lead AUTORIZOU e o link foi enviado (vazio = link nunca enviado)
     "data_ultima_interacao",     # última msg enviada OU recebida (ISO)
-    "proxima_acao",              # responder | followup_24h | ajustar_preview | cobrar_pix | encerrar | aguardar
+    "proxima_acao",              # humano | responder | followup_24h | ajustar_preview | cobrar_pix | encerrar | aguardar
     "proxima_acao_em",           # ISO — quando a ação vence
     "link_preview", "preview_expira_em",
     "objecao_identificada",      # nenhuma | sem_interesse | sem_tempo | desconto | preco | duvida
@@ -25,7 +26,9 @@ COLUMNS = [
 
 STATUS = [
     "novo", "qualificado", "preview_pronta", "contato_enviado", "respondeu",
-    "em_negociacao", "aguardando_pix", "ganho", "perdido", "optout", "preview_expirada",
+    "link_enviado", "em_negociacao", "aguardando_pix", "ganho", "perdido", "optout", "preview_expirada",
+    "escalado",                  # pausado: humano assume (irritação, NF, fora de escopo, áudio/imagem)
+    "descartado",                # não passou no filtro (ex.: telefone fixo)
 ]
 
 

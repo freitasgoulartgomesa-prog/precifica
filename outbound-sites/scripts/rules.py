@@ -11,7 +11,9 @@ ALLOWED_AMOUNTS = {PRICE_SETUP, PRICE_SETUP_HALF, PRICE_MONTHLY, PRICE_MARKET_AN
 
 # --- Prazos ---
 PREVIEW_TTL_H = 48                 # a prévia É removida de verdade após 48h (urgência real)
+PREVIEW_UNSHARED_TTL_H = 72        # prévia que nunca foi enviada (lead não respondeu) é limpa após 72h
 FOLLOWUP_AFTER_H = 24
+MONTHLY_STARTS_AFTER_DAYS = 30
 REPLY_SLA_S = 180                  # Trava #2: responder em até 3 min
 
 # --- Anti-ban ---
@@ -36,6 +38,11 @@ OPTOUT_LINES = [
     "Se não for do seu interesse, é só dizer e eu não te incomodo mais.",
     "Caso não queira, me avise com um 'não' e eu paro por aqui, sem problema.",
 ]
+
+
+def slugify(s: str) -> str:
+    s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z0-9]+", "-", s).strip("-")
 
 
 def norm(text: str) -> str:
@@ -71,7 +78,15 @@ def validate_message(text: str, kind: str = "generic") -> None:
         raise GuardError("TRAVA #1: preço de implantação sem R$ 78,00/mês na mesma mensagem")
     if PRICE_SETUP in amts and "ilimitad" not in norm(text):
         raise GuardError("TRAVA #1: faltou justificar a mensalidade (benefício prático)")
-    if kind == "first" and not any(line in text for line in OPTOUT_LINES):
-        raise GuardError("primeiro contato sem frase de opt-out")
-    if kind == "first" and amts:
-        raise GuardError("primeiro contato não deve citar preço")
+    if any(a in (PRICE_SETUP, PRICE_SETUP_HALF) for a in amts) and "30 dias" not in text:
+        raise GuardError("V3 #4: preço sem informar que a mensalidade começa após 30 dias")
+    if kind == "first":
+        # V3 #1: nenhum link frio na 1ª mensagem — só pedir permissão
+        if re.search(r"https?://|www\.|\.pages\.dev|\.vercel\.app|\.com\b|\.br\b", text, re.I):
+            raise GuardError("V3 #1: link na primeira mensagem")
+        if "?" not in text:
+            raise GuardError("V3 #1: primeira mensagem precisa pedir permissão (pergunta)")
+        if not any(line in text for line in OPTOUT_LINES):
+            raise GuardError("primeiro contato sem frase de opt-out")
+        if amts:
+            raise GuardError("primeiro contato não deve citar preço")

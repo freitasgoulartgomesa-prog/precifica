@@ -9,3 +9,4 @@ APROVADO.flag
 .env
 __pycache__/
 *.pyc
+crm/alertas.log

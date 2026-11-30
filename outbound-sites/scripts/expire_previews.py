@@ -9,7 +9,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_site
 import crm
 
-KEEP = {"em_negociacao", "aguardando_pix", "ganho", "respondeu"}
+# Só estes ficam no ar: já pagando/fechado, ou com humano no controle. Todo o resto expira de verdade (urgência de 48h NÃO é blefe).
+KEEP = {"aguardando_pix", "ganho", "escalado"}
 
 
 def expire(rows, now):
@@ -17,7 +18,7 @@ def expire(rows, now):
     for r in rows:
         if r["status"] in KEEP or not r.get("preview_expira_em"):
             continue
-        if crm.parse_iso(r["preview_expira_em"]) <= now and r["status"] in ("contato_enviado", "preview_pronta"):
+        if crm.parse_iso(r["preview_expira_em"]) <= now and r["status"] not in ("optout", "perdido", "preview_expirada", "descartado"):
             r.update(status="preview_expirada", proxima_acao="encerrar")
             crm.add_obs(r, "prévia removida após 48h", now)
             changed.append(r["id"])

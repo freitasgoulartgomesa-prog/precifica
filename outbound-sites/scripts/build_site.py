@@ -19,16 +19,7 @@ TEMPLATE = ROOT / "template"
 DIST = ROOT / "dist"
 BASE = os.environ.get("PREVIEW_BASE_URL", "https://SEU-PROJETO.pages.dev").rstrip("/")
 
-NICHE_DEFAULTS = {  # serviços INFERIDOS do nicho; sem inventar preços
-    "barbearia": [("Corte masculino", "Degradê, social, navalhado."), ("Barba", "Modelagem e toalha quente."),
-                  ("Corte + Barba", "O combo completo."), ("Sobrancelha", "Alinhamento na navalha."),
-                  ("Pigmentação", "Acabamento e cobertura."), ("Corte infantil", "Atendimento com paciência.")],
-}
-
-
-def slugify(s: str) -> str:
-    s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower()
-    return re.sub(r"[^a-z0-9]+", "-", s).strip("-")
+from rules import slugify
 
 
 def preview_path(lead) -> str:
@@ -49,13 +40,10 @@ def render(lead: dict) -> str:
     tpl = (TEMPLATE / "index.html").read_text(encoding="utf-8")
     horarios = json.loads(lead.get("horarios_json") or "{}")
     horarios_html = "".join(f'<li class="flex justify-between gap-4"><span>{e(k)}</span><span class="font-semibold">{e(v)}</span></li>'
-                            for k, v in horarios.items()) or '<li>Consulte no WhatsApp</li>'
-    if lead.get("servicos"):
-        servs = [(s.strip(), "") for s in lead["servicos"].split(";") if s.strip()]
-    else:
-        servs = NICHE_DEFAULTS.get(lead.get("nicho", "barbearia"), NICHE_DEFAULTS["barbearia"])
-    servs_html = "".join(f'<div class="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-black/5"><h3 class="font-bold">{e(n)}</h3>'
-                         f'<p class="mt-1 text-sm text-neutral-600">{e(d)}</p></div>' for n, d in servs)
+                            for k, v in horarios.items())
+    # V3 #2: NADA inventado. Serviços só aparecem se vierem de dado real (coluna `servicos`, "A; B; C"); sem isso, a seção some.
+    servs = [x.strip() for x in (lead.get("servicos") or "").split(";") if x.strip()]
+    servs_html = "".join(f'<div class="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-black/5"><h3 class="font-bold">{e(n)}</h3></div>' for n in servs)
     wa = wa_number(lead["telefone_whatsapp"])
     ld = {"@context": "https://schema.org", "@type": "LocalBusiness", "name": lead["nome"],
           "address": lead["endereco"], "telephone": "+" + wa,
@@ -67,8 +55,11 @@ def render(lead: dict) -> str:
         "HORARIOS": horarios_html, "SERVICOS": servs_html,
         "WA_TEXT": e("Olá! Vi o site da " + lead["nome"] + " e gostaria de agendar."),
         "JSONLD": json.dumps(ld, ensure_ascii=False).replace("</", "<\\/"),
-        "EXPIRA": e(lead.get("preview_expira_em") or "em 48 horas"),
     }
+    for name in ("SERVICOS", "HORARIOS"):   # seções opcionais: removidas quando não há dado real
+        if not vals[name]:
+            tpl = re.sub(rf"<!--IF:{name}-->.*?<!--/IF:{name}-->", "", tpl, flags=re.S)
+        tpl = tpl.replace(f"<!--IF:{name}-->", "").replace(f"<!--/IF:{name}-->", "")
     for k, v in vals.items():
         tpl = tpl.replace("{{" + k + "}}", v)
     left = re.findall(r"\{\{[A-Z_]+\}\}", tpl)
@@ -87,7 +78,7 @@ def build(leads, only=None):
     for l in leads:
         if only and l["id"] != only:
             continue
-        if l["status"] in ("optout", "perdido", "preview_expirada"):
+        if l["status"] in ("optout", "perdido", "preview_expirada", "descartado"):
             continue
         d = DIST / preview_path(l)
         d.mkdir()

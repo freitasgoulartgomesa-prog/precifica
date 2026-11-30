@@ -12,6 +12,7 @@ class Inbound:
     phone: str
     text: str
     received_at: object  # datetime
+    kind: str = "text"  # text | audio | image | video | sticker | other
 
 
 class Transport:
