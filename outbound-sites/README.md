@@ -1,7 +1,7 @@
-# Máquina de prospecção e venda de sites locais — DIRETRIZES V3 (aguardando "APROVADO")
+# Máquina de prospecção e venda de sites locais — V4 (autonomia máxima, setup pronto)
 
-> **Status: nada foi coletado, publicado ou enviado.** O envio está em *dry-run* (só grava em `crm/outbox.log`).
-> O envio real exige o seu "APROVADO" **e** o arquivo `outbound-sites/APROVADO.flag`.
+> **Status: setup automatizado e testado; nada foi coletado, publicado ou enviado.** Sem credenciais e sem WhatsApp conectado não há como operar.
+> O envio é *dry-run* por padrão. O envio real exige `--live` **e** o arquivo `APROVADO.flag` (a trava de segurança que você controla).
 > Pasta autocontida: **nenhum arquivo do restante do repositório foi alterado.**
 > A V3 **substitui** as regras anteriores (ex.: o link já não vai mais na 1ª mensagem).
 
@@ -71,7 +71,7 @@ Sem compromisso: se não fizer sentido, é só me avisar que não mando mais nad
 ```
 *Se responder "pode mandar":* o link, o aviso das 48h, **R$ 290,00 + R$ 78,00/mês (só após 30 dias)**, a justificativa, a opção 50/50 e a oferta de `.com.br` no nome do cliente.
 
-### Como cada regra V3 está implementada (todas testadas — 35 testes)
+### Como cada regra V3 está implementada (todas testadas — 47 testes)
 
 | Regra | Implementação |
 |---|---|
@@ -79,7 +79,7 @@ Sem compromisso: se não fizer sentido, é só me avisar que não mando mais nad
 | **#2 Celular + dados reais** | `leads_filter.mobile_br` descarta qualquer número sem 9 depois do DDD (também reconferido no disparo). O ICP exige nota ≥ 4,3, ≥ 15 avaliações e sem site próprio (Instagram/Linktree contam como "sem site"). Só dados da Places API. `noindex, nofollow` testado. |
 | **#3 Anti-vácuo e escala** | Respostas são processadas antes de qualquer disparo, **e checadas de novo imediatamente antes de cada envio frio**. Resposta em 20–90 s (SLA 3 min medido). Áudio/imagem/vídeo/figurinha: pede texto e te avisa, sem adivinhar. **Irritação, nota fiscal e fora de escopo (app, loja virtual, logo, tráfego, sistema…) pausam a fila inteira e te avisam.** Na irritação o robô **não responde**. Retomar: `python3 scripts/scheduler.py --resume`. |
 | **#4 Preço e objeções** | Toda mensagem com R$ 290/145 precisa ter R$ 78,00/mês, "30 dias" e a justificativa, ou **não sai**. Valor fora da tabela (ex.: R$ 200) também bloqueia. 1º "não" → pergunta diagnóstica. "Sem tempo" → prévia removida em 48h + 50/50. Desconto → não baixa; ancora em R$ 900 e oferece 145 + 145. |
-| **Anti-ban** | 20–25/dia (sorteado), intervalo aleatório 4–9 min, seg–sex 9–18h e sáb 9–13h, nenhum texto repetido. |
+| **Anti-ban** | 15–20/dia (sorteado), intervalo aleatório 5–11 min, seg–sex 9–18h e sáb 9–13h, nenhum texto repetido. |
 
 ## O que eu precisei decidir (confirme ou corrija)
 
@@ -90,11 +90,37 @@ Sem compromisso: se não fizer sentido, é só me avisar que não mando mais nad
 5. **Nota fiscal:** se você não emite NF, vale ter uma resposta pronta para quando eu te avisar.
 6. **"Alterações ilimitadas":** é uma promessa aberta. Sugiro um uso razoável. A âncora "R$ 900 no mercado" é afirmação sua; vale ter 2–3 orçamentos de concorrentes à mão.
 
-## Como rodar (depois de aprovado)
+#
 
+
+## V4 — Operação ponta a ponta (o que já está pronto)
+
+**Um comando monta tudo** (`scripts/bootstrap.sh`: cria `.env` com `PREVIEW_SALT` aleatório, instala a ponte do WhatsApp, compila o CSS, confere o `wrangler`, roda os testes e o diagnóstico). O `scripts/doctor.py` diz o que está conectado e qual ação humana falta.
+
+```
+loop (scripts/pipeline.py, a cada 15 s):
+  coleta diária (Places API, só se a fila < 8)  ->  caixa de entrada + respostas  ->  gerar/publicar prévias  ->  próximo contato (5–11 min, 15–20/dia)
+```
+- **Coleta:** celular válido, nota ≥ 4,3, ≥ 15 avaliações, sem site próprio. Rotaciona as buscas de `config/queries.txt`.
+- **Prévia:** gera com `noindex, nofollow`, publica no Cloudflare Pages (`deploy_preview.sh` cria o projeto se não existir) e grava `link_preview` no CRM.
+- **Contato:** a 1ª mensagem só pede permissão. O link sai após o retorno positivo.
+- **WhatsApp:** `bridge/wa_bridge.js` (Baileys, só em 127.0.0.1) mostra o QR uma vez e simula "digitando…". Fica atrás de `--live` + `APROVADO.flag`. *Não pôde ser testada contra o WhatsApp real* (rede bloqueada aqui); o transporte foi testado contra um servidor falso e a ponte sobe e recusa envio sem sessão.
+- **Segurança:** texto de cliente é só dado, marcado como `<UNTRUSTED_CLIENT_TEXT>` e sanitizado. Há teste proibindo `eval/exec/subprocess/os.system` no código que o processa e testes com tentativas de injeção.
+- **Alertas urgentes** (Telegram opcional): só fora de escopo, NF, irritação, e lead querendo fechar/pagar. Áudio/mídia/mensagem desconhecida ficam registrados no CRM e em `crm/alertas.log`, sem te acionar.
+
+### Colocar para rodar numa VPS/PC sempre ligado
+```bash
+git clone <repo> && cd precifica/outbound-sites && scripts/bootstrap.sh   # depois preencha o .env
+python3 scripts/doctor.py                                                 # tudo ✅ exceto QR e APROVADO.flag
+cd bridge && npm start        # escaneie o QR com o chip DEDICADO (uma vez)
+touch APROVADO.flag && python3 scripts/pipeline.py --live
+```
+Para deixar 24/7: `deploy/*.service` (systemd). Retomar após pausa por alerta: `python3 scripts/scheduler.py --resume`.
+
+## Como rodar manualmente
 ```bash
 cd outbound-sites
-python3 -m unittest discover -s tests            # 35 testes das travas
+python3 -m unittest discover -s tests            # 47 testes das travas
 GOOGLE_PLACES_API_KEY=... python3 scripts/collect_places.py "barbearia em Setor Bueno, Goiânia"
 python3 scripts/build_site.py                    # gera prévias dos leads "qualificado"
 CLOUDFLARE_API_TOKEN=... CLOUDFLARE_ACCOUNT_ID=... scripts/deploy_preview.sh

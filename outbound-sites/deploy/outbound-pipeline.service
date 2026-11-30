@@ -1,0 +1,16 @@
+# sudo cp deploy/*.service /etc/systemd/system/ && sudo systemctl daemon-reload && sudo systemctl enable --now wa-bridge outbound-pipeline
+# Ajuste User= e WorkingDirectory= para o seu caminho. O pipeline só envia de verdade se APROVADO.flag existir e ExecStart tiver --live.
+[Unit]
+Description=Outbound pipeline (coleta -> prévia -> fila)
+After=network-online.target wa-bridge.service
+Wants=wa-bridge.service
+
+[Service]
+User=ubuntu
+WorkingDirectory=/home/ubuntu/precifica/outbound-sites
+ExecStart=/usr/bin/python3 scripts/pipeline.py --live
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

@@ -50,26 +50,26 @@ def respond(lead: dict, text: str, now, kind: str = "text"):
     if kind != "text":
         return (M.ask_text_only(lead, kind),
                 dict(status="respondeu", proxima_acao="responder"),
-                {"reason": f"lead mandou {kind}; pedi texto", "pause": False})
+                {"reason": f"lead mandou {kind}; pedi texto", "pause": False, "urgent": False})
 
     if re.search(INTENTS[0][1], t):  # pedido explícito para parar -> encerra na hora (LGPD/anti-ban)
-        alert = {"reason": "lead pediu para parar E demonstrou irritação", "pause": True} if _irritated(text) else None
+        alert = {"reason": "lead pediu para parar E demonstrou irritação", "pause": True, "urgent": True} if _irritated(text) else None
         return M.optout_ack(lead), dict(status="optout", opt_out="1", proxima_acao="nenhuma", objecao_identificada="optout"), alert
     if _irritated(text):  # pausa tudo e avisa; NÃO responde (não insistir)
-        return None, dict(status="escalado", proxima_acao="humano"), {"reason": "lead demonstrou irritação", "pause": True}
+        return None, dict(status="escalado", proxima_acao="humano"), {"reason": "lead demonstrou irritação", "pause": True, "urgent": True}
     if re.search(NF, t):
-        return M.ack_escalate(lead), dict(status="escalado", proxima_acao="humano"), {"reason": "lead perguntou sobre nota fiscal", "pause": True}
+        return M.ack_escalate(lead), dict(status="escalado", proxima_acao="humano"), {"reason": "lead perguntou sobre nota fiscal", "pause": True, "urgent": True}
     if re.search(SCOPE, t):
-        return M.ack_escalate(lead), dict(status="escalado", proxima_acao="humano"), {"reason": "pedido fora do escopo (site de apresentação)", "pause": True}
+        return M.ack_escalate(lead), dict(status="escalado", proxima_acao="humano"), {"reason": "pedido fora do escopo (site de apresentação)", "pause": True, "urgent": True}
 
     intent = classify(text)
     if lead.get("proxima_acao") == "escolher_pagamento":
         if re.search(PAY_HALF, t):
             return (M.payment_instructions(lead, True), dict(status="aguardando_pix", valor_negociado="145+145", proxima_acao="cobrar_pix"),
-                    {"reason": "pagamento 50/50 combinado — conferir Pix", "pause": False})
+                    {"reason": "LEAD PRONTO PARA PAGAR (50/50) — conferir Pix", "pause": False, "urgent": True})
         if re.search(PAY_FULL, t) and intent != "discount":
             return (M.payment_instructions(lead, False), dict(status="aguardando_pix", valor_negociado="290", proxima_acao="cobrar_pix"),
-                    {"reason": "pagamento à vista combinado — conferir Pix", "pause": False})
+                    {"reason": "LEAD PRONTO PARA PAGAR (à vista) — conferir Pix", "pause": False, "urgent": True})
 
     if intent == "no_interest":
         if tent == 0:
@@ -86,10 +86,11 @@ def respond(lead: dict, text: str, now, kind: str = "text"):
         if not M.link_sent(lead):  # permissão concedida -> agora sim o link
             return M.link_message(lead), dict(status="link_enviado", link_enviado_em=now.astimezone().isoformat(timespec="seconds"),
                                               preview_expira_em=exp48, proxima_acao="aguardar"), None
-        return M.choose_payment(lead), dict(status="em_negociacao", proxima_acao="escolher_pagamento"), None
+        return (M.choose_payment(lead), dict(status="em_negociacao", proxima_acao="escolher_pagamento"),
+                {"reason": "LEAD QUER FECHAR — acompanhar pagamento", "pause": False, "urgent": True})
     if intent in ("price", "how"):
         return M.pitch(lead), dict(status="em_negociacao", objecao_identificada="preco" if intent == "price" else "duvida",
                                    proxima_acao="aguardar"), None
     if intent == "greeting":
         return M.greeting_reply(lead, hour), dict(status="respondeu", proxima_acao="aguardar"), None
-    return M.ack_unknown(lead), dict(status="respondeu", proxima_acao="responder"), {"reason": "mensagem não classificada", "pause": False}
+    return M.ack_unknown(lead), dict(status="respondeu", proxima_acao="responder"), {"reason": "mensagem não classificada", "pause": False, "urgent": False}

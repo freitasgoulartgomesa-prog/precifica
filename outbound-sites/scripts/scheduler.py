@@ -1,7 +1,8 @@
-"""Fila semiautônoma. Ordem de prioridade a cada tick:
+"""Fila semiautônoma. Loop a cada tick: [1 caixa de entrada -> 2 preparar/publicar prévias -> 3 próximo contato].
+Prioridades:
   1) Respostas de leads (SLA 3 min) — pausam TODA a fila fria. Checadas de novo imediatamente antes de cada disparo.
   2) Follow-ups de 24h (só pedem permissão, sem link).
-  3) Primeiros contatos (20–25/dia, 4–9 min, horário comercial, SÓ celulares).
+  3) Primeiros contatos (15–20/dia, 5–11 min, horário comercial, SÓ celulares).
 Escalas humanas (irritação, NF, fora de escopo) pausam a fila inteira até `scheduler.py --resume`."""
 import json
 import random
@@ -16,7 +17,7 @@ import crm
 import leads_filter
 import messages as M
 import replies
-from rules import (DAILY_MAX, DAILY_MIN, FOLLOWUP_AFTER_H, GAP_MAX_S, GAP_MIN_S, PREVIEW_UNSHARED_TTL_H,
+from rules import (sanitize_inbound, untrusted, DAILY_MAX, DAILY_MIN, FOLLOWUP_AFTER_H, GAP_MAX_S, GAP_MIN_S, PREVIEW_UNSHARED_TTL_H,
                    REPLY_SLA_S, SEND_WINDOWS)
 from transport import DryRunTransport, Transport
 
@@ -28,8 +29,8 @@ def in_window(now: datetime) -> bool:
 
 
 class Scheduler:
-    def __init__(self, transport: Transport, rng=None, leads_path=crm.LEADS_CSV, state_path=STATE):
-        self.t, self.rng = transport, rng or random.Random()
+    def __init__(self, transport: Transport, rng=None, leads_path=crm.LEADS_CSV, state_path=STATE, prepare=None):
+        self.t, self.rng, self.prepare = transport, rng or random.Random(), prepare
         self.leads_path, self.state_path = leads_path, state_path
         self.pending_replies = []   # (due_at, lead_id, text, kind)
         self.unanswered = {}        # lead_id -> recebido_em
@@ -47,7 +48,7 @@ class Scheduler:
         self.state_path.write_text(json.dumps(s))
 
     def _alert(self, state, lead, alert, text, now):
-        self.alerts.append(alerts.notify(alert["reason"], lead, text, alert["pause"], crm.now_iso(now)))
+        self.alerts.append(alerts.notify(alert["reason"], lead, text, alert["pause"], crm.now_iso(now), alert.get("urgent", True)))
         if alert["pause"]:
             state["paused"] = True
             state["pause_reason"] = f'{lead["id"]}: {alert["reason"]}'
@@ -61,7 +62,7 @@ class Scheduler:
             lead["data_ultima_interacao"] = crm.now_iso(msg.received_at)
             self.unanswered[lead["id"]] = msg.received_at
             delay = self.rng.randint(20, min(90, REPLY_SLA_S - 60))
-            self.pending_replies.append((msg.received_at + timedelta(seconds=delay), lead["id"], msg.text, getattr(msg, "kind", "text")))
+            self.pending_replies.append((msg.received_at + timedelta(seconds=delay), lead["id"], sanitize_inbound(msg.text), getattr(msg, "kind", "text")))
 
     def _flush_replies(self, rows, now, state):
         for item in sorted(self.pending_replies):
@@ -70,14 +71,14 @@ class Scheduler:
                 continue
             lead = next(r for r in rows if r["id"] == lead_id)
             if lead["status"] == "escalado":   # humano já assumiu: não responder sozinho
-                crm.add_obs(lead, f"nova msg de lead escalado: {text!r}", now)
-                self._alert(state, lead, {"reason": "lead escalado mandou nova mensagem", "pause": False}, text, now)
+                crm.add_obs(lead, f"nova msg de lead escalado: {untrusted(text)}", now)
+                self._alert(state, lead, {"reason": "lead escalado mandou nova mensagem", "pause": False, "urgent": True}, text, now)
                 reply, updates = None, {}
             else:
                 reply, updates, alert = replies.respond(lead, text, now, kind)
                 if alert:
                     self._alert(state, lead, alert, text, now)
-                    crm.add_obs(lead, f"ALERTA: {alert['reason']} -> {text!r}", now)
+                    crm.add_obs(lead, f"ALERTA: {alert['reason']} -> {untrusted(text)}", now)
             if reply:
                 self.t.send(lead["telefone_whatsapp"], reply)
                 M.record_sent(lead_id, reply)
@@ -135,6 +136,8 @@ class Scheduler:
         state = self._state(now)
         self._ingest_inbound(rows)                 # respostas SEMPRE primeiro
         self._flush_replies(rows, now, state)
+        if self.prepare and not state.get("paused"):   # etapa 2 do loop: gerar/publicar prévias
+            self.prepare(rows, now)
         if not self.pending_replies and not self.unanswered and not state.get("paused"):
             if not self._followups(rows, now):
                 self._cold(rows, now, state)
@@ -153,10 +156,8 @@ def resume():
 def main():
     if "--resume" in sys.argv:
         return resume()
-    transport = DryRunTransport()
-    if "--live" in sys.argv:
-        from transport import WhatsAppCloudTransport
-        transport = WhatsAppCloudTransport()   # exige APROVADO.flag
+    from transport import make_transport
+    transport = make_transport("--live" in sys.argv)
     sch = Scheduler(transport)
     print(f"scheduler iniciado ({'LIVE' if '--live' in sys.argv else 'DRY-RUN'})")
     while True:

@@ -1,0 +1,13 @@
+[Unit]
+Description=Ponte WhatsApp Web (Baileys) — somente 127.0.0.1
+After=network-online.target
+
+[Service]
+User=ubuntu
+WorkingDirectory=/home/ubuntu/precifica/outbound-sites/bridge
+ExecStart=/usr/bin/node wa_bridge.js
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

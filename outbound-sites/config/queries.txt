@@ -1,0 +1,13 @@
+# Uma busca por linha (rotacionadas, 1 por dia). Só entram leads reais que passam no filtro (celular, nota >= 4,3, >= 15 avaliações, sem site).
+barbearia em Setor Bueno, Goiânia
+barbearia em Setor Marista, Goiânia
+barbearia em Jardim América, Goiânia
+barbearia em Setor Oeste, Goiânia
+barbearia em Setor Universitário, Goiânia
+barbearia em Vila Nova, Goiânia
+barbearia em Setor Sul, Goiânia
+barbearia em Campinas, Goiânia
+barbearia em Jardim Goiás, Goiânia
+barbearia em Setor Pedro Ludovico, Goiânia
+barbearia em Parque Amazônia, Goiânia
+barbearia em Setor Leste Universitário, Goiânia

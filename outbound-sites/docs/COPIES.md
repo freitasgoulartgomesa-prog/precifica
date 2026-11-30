@@ -121,6 +121,8 @@ Posso seguir assim?
 ### "pode mandar" depois do link (fechamento)
 ```
 Fechado! Prefere pagar os R$ 290,00 de implantação de uma vez no Pix, ou dividir em R$ 145,00 agora + R$ 145,00 na entrega? Depois da entrega, a mensalidade é de R$ 78,00/mês, começando só 30 dias depois. R$ 290,00 para colocar tudo no ar personalizado com suas fotos e serviços, e apenas R$ 78,00/mês para manter hospedagem rápida, segurança e alterações ilimitadas sempre que você precisar mudar preço, horário ou foto direto pelo WhatsApp.
+
+[ALERTA ao humano: LEAD QUER FECHAR — acompanhar pagamento | pausa a fila: False]
 ```
 
 ### "50/50 por favor"
@@ -130,7 +132,7 @@ Valor agora: R$ 145,00 de implantação (os outros R$ 145,00 ficam para a entreg
 
 R$ 290,00 para colocar tudo no ar personalizado com suas fotos e serviços, e apenas R$ 78,00/mês para manter hospedagem rápida, segurança e alterações ilimitadas sempre que você precisar mudar preço, horário ou foto direto pelo WhatsApp.
 
-[ALERTA ao humano: pagamento 50/50 combinado — conferir Pix | pausa a fila: False]
+[ALERTA ao humano: LEAD PRONTO PARA PAGAR (50/50) — conferir Pix | pausa a fila: False]
 ```
 
 ## Escalas humanas (pausam e avisam)

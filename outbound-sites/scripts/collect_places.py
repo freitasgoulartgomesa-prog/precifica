@@ -1,6 +1,5 @@
 """Coleta leads pela Google Places API (New) — fonte oficial, dados reais.
-NÃO FOI EXECUTADO: exige GOOGLE_PLACES_API_KEY e a sua aprovação. A parte de rede não foi testada
-contra a API real; os filtros (leads_filter.py) têm testes.
+A parte de rede ainda não foi exercitada contra a API real (falta a chave); os filtros têm testes.
 Uso: GOOGLE_PLACES_API_KEY=... python scripts/collect_places.py "barbearia em Setor Bueno, Goiânia"
 """
 import json
@@ -10,6 +9,7 @@ import urllib.request
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import envload  # noqa: F401
 import crm
 import leads_filter as F
 from rules import slugify
@@ -45,6 +45,7 @@ def to_place(p: dict) -> dict:
 
 
 def main(query, cidade="Goiânia", nicho="barbearia"):
+    """Retorna quantos leads NOVOS entraram no CRM."""
     key = os.environ["GOOGLE_PLACES_API_KEY"]
     rows, token, kept = crm.load(), None, []
     while True:
@@ -58,6 +59,7 @@ def main(query, cidade="Goiânia", nicho="barbearia"):
         token = data.get("nextPageToken")
         if not token:
             break
+    before = len(rows)
     for p in F.dedupe(kept, rows):
         rows.append({"id": "l-" + slugify(p["nome"])[:30] + "-" + p["google_place_id"][-5:], "nicho": nicho, "cidade": cidade,
                      "telefone_whatsapp": F.mobile_br(p["telefone"]), "tem_site": "0", "status": "qualificado",
@@ -65,7 +67,8 @@ def main(query, cidade="Goiânia", nicho="barbearia"):
                      **{k: p[k] for k in ("google_place_id", "nome", "endereco", "nota", "n_avaliacoes", "instagram",
                                           "maps_url", "horarios_json")}})
     crm.save(rows)
-    print(f"{len(kept)} qualificados; CRM agora tem {len(rows)} leads")
+    print(f"{len(kept)} qualificados; +{len(rows) - before} novos; CRM tem {len(rows)} leads")
+    return len(rows) - before
 
 
 if __name__ == "__main__":

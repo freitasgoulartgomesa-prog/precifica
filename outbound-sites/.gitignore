@@ -10,3 +10,6 @@ APROVADO.flag
 __pycache__/
 *.pyc
 crm/alertas.log
+node_modules/
+bridge/auth/
+bridge/node_modules/

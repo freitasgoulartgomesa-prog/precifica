@@ -138,8 +138,8 @@ class SchedulerTests(unittest.TestCase):
             before = self.sent(); self.s.tick(now)
             if self.sent() > before: times.append(now)
             now += timedelta(seconds=30)
-        self.assertTrue(20 <= len(times) <= 25, len(times))
-        self.assertTrue(all(240 <= (b - a).total_seconds() <= 570 for a, b in zip(times, times[1:])))
+        self.assertTrue(15 <= len(times) <= 20, len(times))
+        self.assertTrue(all(300 <= (b - a).total_seconds() <= 690 for a, b in zip(times, times[1:])))
     def test_fora_do_horario(self):
         self.s.tick(datetime(2026, 12, 6, 11, 0, tzinfo=TZ)); self.s.tick(datetime(2026, 12, 7, 22, 0, tzinfo=TZ)); self.assertEqual(self.sent(), 0)
     def test_telefone_fixo_nunca_recebe_disparo(self):

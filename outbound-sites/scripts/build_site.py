@@ -8,22 +8,24 @@ import re
 import shutil
 import sys
 import unicodedata
+from urllib.parse import quote
 from datetime import datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import envload  # noqa: F401
 import crm
 
 ROOT = Path(__file__).resolve().parent.parent
 TEMPLATE = ROOT / "template"
 DIST = ROOT / "dist"
-BASE = os.environ.get("PREVIEW_BASE_URL", "https://SEU-PROJETO.pages.dev").rstrip("/")
+BASE = (os.environ.get("PREVIEW_BASE_URL") or f"https://{os.environ.get('CF_PAGES_PROJECT', 'previews-sites')}.pages.dev").rstrip("/")
 
 from rules import slugify
 
 
 def preview_path(lead) -> str:
-    token = hashlib.sha256((lead["id"] + os.environ.get("PREVIEW_SALT", "troque-me")).encode()).hexdigest()[:6]
+    token = hashlib.sha256((lead["id"] + os.environ.get("PREVIEW_SALT", "")).encode()).hexdigest()[:6]
     return f"{slugify(lead['nome'])}-{token}"
 
 
@@ -51,10 +53,10 @@ def render(lead: dict) -> str:
     vals = {
         "NOME": e(lead["nome"]), "CIDADE": e(lead["cidade"]), "ENDERECO": e(lead["endereco"]),
         "NOTA": e(lead["nota"]), "N_AVALIACOES": e(lead["n_avaliacoes"]), "WHATSAPP": wa,
-        "MAPS_URL": e(lead.get("maps_url") or "https://www.google.com/maps/search/?api=1&query=" + e(lead["endereco"])),
+        "MAPS_URL": e(lead.get("maps_url") or "https://www.google.com/maps/search/?api=1&query=" + quote(lead["endereco"])),
         "HORARIOS": horarios_html, "SERVICOS": servs_html,
-        "WA_TEXT": e("Olá! Vi o site da " + lead["nome"] + " e gostaria de agendar."),
-        "JSONLD": json.dumps(ld, ensure_ascii=False).replace("</", "<\\/"),
+        "WA_TEXT": quote("Olá! Vi o site da " + lead["nome"] + " e gostaria de agendar."),
+        "JSONLD": json.dumps(ld, ensure_ascii=False).replace("<", "\\u003c").replace(">", "\\u003e"),
     }
     for name in ("SERVICOS", "HORARIOS"):   # seções opcionais: removidas quando não há dado real
         if not vals[name]:

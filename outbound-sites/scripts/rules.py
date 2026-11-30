@@ -17,8 +17,8 @@ MONTHLY_STARTS_AFTER_DAYS = 30
 REPLY_SLA_S = 180                  # Trava #2: responder em até 3 min
 
 # --- Anti-ban ---
-DAILY_MIN, DAILY_MAX = 20, 25
-GAP_MIN_S, GAP_MAX_S = 4 * 60, 9 * 60
+DAILY_MIN, DAILY_MAX = 15, 20
+GAP_MIN_S, GAP_MAX_S = 5 * 60, 11 * 60
 # (dia da semana 0=seg, hora_inicio, hora_fim) — horário comercial local
 SEND_WINDOWS = [(d, 9, 18) for d in range(5)] + [(5, 9, 13)]
 
@@ -43,6 +43,18 @@ OPTOUT_LINES = [
 def slugify(s: str) -> str:
     s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower()
     return re.sub(r"[^a-z0-9]+", "-", s).strip("-")
+
+
+def sanitize_inbound(text) -> str:
+    """Texto de cliente é NÃO CONFIÁVEL: só vira dado (classificação por regex e registro). Nunca é executado,
+    interpolado em shell/HTML/prompt. Aqui removemos caracteres de controle e limitamos o tamanho."""
+    t = "".join(c for c in str(text or "") if c == "\n" or (c.isprintable()))
+    return t[:2000]
+
+
+def untrusted(text: str) -> str:
+    """Marca o texto do cliente em logs/alertas/observações."""
+    return f"<UNTRUSTED_CLIENT_TEXT>{sanitize_inbound(text)}</UNTRUSTED_CLIENT_TEXT>"
 
 
 def norm(text: str) -> str:
