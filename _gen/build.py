@@ -200,7 +200,7 @@ Abaixo de R$ 83,16 (79,00 ÷ 0,95) você não paga nem o material e as suas hora
 <p><b>Dá para vender pavê como renda extra no Natal?</b> Sim, desde que o preço pague o material, o seu tempo e a taxa. Peça as encomendas com antecedência e um sinal para garantir.</p>
 <p><b>Quanto vale a minha hora?</b> Divida quanto quer ganhar no mês pelas horas que trabalha. Ex.: R$ 2.000 ÷ 120 h ≈ R$ 16,67 por hora.</p>
 <h2>Outras calculadoras</h2>
-<p><a href="/precifica/panetone/">Preço de panetone caseiro</a> · <a href="/precifica/ceia-de-natal/">Quanto comprar para a ceia de Natal</a> · <a href="/precifica/rabanada/">Preço de rabanada</a></p>"""),
+<p><a href="/precifica/panetone/">Preço de panetone caseiro</a> · <a href="/precifica/ceia-de-natal/">Quanto comprar para a ceia de Natal</a> · <a href="/precifica/rabanada/">Preço de rabanada</a> · <a href="/precifica/pudim/">Preço de pudim</a></p>"""),
  dict(slug="rabanada",title="Quanto cobrar por rabanada: calculadora grátis",
   desc="Vai vender rabanada no Natal? Calcule o preço por unidade e por caixa: pão, leite, ovos, óleo, embalagem, gás, seu tempo e taxas. Grátis.",
   h1="Quanto cobrar por rabanada?",
@@ -290,7 +290,7 @@ Abaixo de R$ 2,78 cada (2,64 ÷ 0,95) você não paga nem o material e as suas h
 <p><b>Trufa precisa de geladeira?</b> Depende do recheio. Recheio com creme de leite fresco dura menos: escreva a validade e como guardar na etiqueta.</p>
 <p><b>Quanto vale a minha hora?</b> Divida quanto quer ganhar no mês pelas horas que trabalha. Ex.: R$ 2.000 ÷ 120 h ≈ R$ 16,67 por hora.</p>
 <h2>Outras calculadoras</h2>
-<p><a href="/precifica/pao-de-mel/">Preço de pão de mel</a> · <a href="/precifica/brigadeiro/">Preço de brigadeiro</a> · <a href="/precifica/cesta-de-natal/">Preço de cesta de Natal</a></p>"""),
+<p><a href="/precifica/pao-de-mel/">Preço de pão de mel</a> · <a href="/precifica/brigadeiro/">Preço de brigadeiro</a> · <a href="/precifica/cesta-de-natal/">Preço de cesta de Natal</a> · <a href="/precifica/brownie/">Preço de brownie</a></p>"""),
  dict(slug="biscoito-de-natal",title="Preço de biscoito de Natal: calculadora grátis",
   desc="Vai vender biscoito amanteigado ou decorado no Natal? Calcule o preço por unidade e por saquinho: ingredientes, glacê, embalagem, gás e seu tempo.",
   h1="Quanto cobrar por biscoito de Natal?",
@@ -407,6 +407,96 @@ Abaixo de R$ 202,11 o pernil (192,00 ÷ 0,95) você não paga nem o material e a
 <p><b>Quanto vale a minha hora?</b> Divida quanto quer ganhar no mês pelas horas que trabalha. Ex.: R$ 2.000 ÷ 120 h ≈ R$ 16,67 por hora.</p>
 <h2>Outras calculadoras</h2>
 <p><a href="/precifica/ceia-de-natal/">Quanto comprar para a ceia de Natal</a> · <a href="/precifica/farofa-de-natal/">Preço de farofa de Natal</a> · <a href="/precifica/salpicao/">Preço de salpicão</a></p>"""),
+ dict(slug="pudim",title="Quanto cobrar por pudim: calculadora grátis",
+  desc="Vai vender pudim no Natal ou por encomenda? Calcule o preço do pudim inteiro e da fatia: leite condensado, ovos, embalagem, gás, seu tempo e taxas.",
+  h1="Quanto cobrar por pudim?",
+  sub="Pudim é sobremesa de ceia e de encomenda o ano todo. Preencha os custos de <b>uma fornada</b> e quantos pudins ela rende. No exemplo, cada pudim de 1 kg sai por <b>R$ 62,67</b> (cerca de R$ 5,22 a fatia, cortado em 12).",
+  lab=["Ingredientes da fornada<small>leite condensado, leite, ovos, açúcar da calda</small>","Embalagens com tampa e etiquetas","Gás do forno (banho-maria)","Pudins que a fornada rende"],
+  vals=[50,8,6,2,2,15,5,20],
+  art="""<h2>Exemplo resolvido: 2 pudins de leite condensado de 1 kg</h2>
+<p>Os números abaixo são os que já vêm preenchidos na calculadora. São um <b>exemplo</b> com preços de mercado comuns (estimativa nossa): troque pelos valores das suas notas.</p>
+<ul>
+<li><b>Ingredientes:</b> R$ 50,00 (por pudim: 2 latas de leite condensado R$ 14,00, leite R$ 4,00, ovos R$ 5,00, açúcar da calda R$ 2,00 = R$ 25,00).</li>
+<li><b>Rendimento:</b> 2 pudins de cerca de 1 kg (forma de 22 cm), 12 fatias cada.</li>
+<li><b>Embalagem:</b> 2 bases com tampa e etiqueta a R$ 4,00 = R$ 8,00. <b>Gás:</b> cerca de 1 h de forno em banho-maria, R$ 6,00.</li>
+<li><b>Tempo:</b> 2 h de trabalho (calda, massa, assar, esfriar, desenformar e embalar), a R$ 15 por hora = R$ 30,00.</li>
+<li><b>Taxa da maquininha:</b> 5%. <b>Lucro do negócio:</b> 20%.</li>
+</ul>
+<p><b>A conta por pudim:</b> material = (50,00 + 8,00 + 6,00) ÷ 2 = R$ 32,00; tempo = 30,00 ÷ 2 = R$ 15,00; custo = R$ 47,00.<br>
+Preço = 47,00 ÷ (1 − 0,05 − 0,20) = 47,00 ÷ 0,75 = <b>R$ 62,67 o pudim</b>.<br>
+Abaixo de R$ 49,47 (47,00 ÷ 0,95) você não paga nem o material e as suas horas depois da taxa.</p>
+<h2>Preço da fatia</h2>
+<p>Dividindo o pudim em 12, a fatia sai por cerca de <b>R$ 5,22</b>. Se vender em fatias, some o pote ou a embalagem individual de cada uma no campo de embalagem e troque o rendimento para o número de fatias.</p>
+<h2>Erros comuns</h2>
+<p><b>Esquecer o gás do banho-maria.</b> Pudim fica muito tempo no forno: o gás pesa mais que em outros doces.</p>
+<p><b>Cobrar a fatia como 1/12 do pudim sem a embalagem.</b> Cada fatia vai num pote com tampa e colher: isso é custo.</p>
+<p><b>Não contar o pudim que racha ou gruda.</b> Se de vez em quando um não sai perfeito, some uma pequena margem nos ingredientes.</p>
+<h2>Perguntas frequentes</h2>
+<p><b>Quanto cobrar por um pudim de 1 kg?</b> Faça a conta com os seus custos. No exemplo, R$ 62,67; com ingredientes mais baratos ou mais pudins por fornada, o preço cai.</p>
+<p><b>Pudim dura quanto tempo?</b> Na geladeira, bem tampado, costuma durar poucos dias. Combine a entrega perto do dia da ceia e escreva a validade na etiqueta.</p>
+<p><b>Quanto vale a minha hora?</b> Divida quanto quer ganhar no mês pelas horas que trabalha. Ex.: R$ 2.000 ÷ 120 h ≈ R$ 16,67 por hora.</p>
+<h2>Outras calculadoras</h2>
+<p><a href="/precifica/pave/">Preço de pavê de Natal</a> · <a href="/precifica/ceia-de-natal/">Quanto comprar para a ceia de Natal</a> · <a href="/precifica/trufa/">Preço de trufa</a></p>"""),
+ dict(slug="brownie",title="Quanto cobrar por brownie: calculadora grátis",
+  desc="Vai vender brownie para o Natal, em festa ou por encomenda? Calcule o preço de cada pedaço: chocolate, manteiga, embalagem, gás, seu tempo e taxas.",
+  h1="Quanto cobrar por brownie?",
+  sub="Brownie vende bem como lembrancinha de Natal e o ano todo. Preencha os custos de <b>uma assadeira</b> e quantos pedaços ela rende. No exemplo, cada pedaço sai por <b>R$ 6,47</b> (caixa com 4 por R$ 25,88).",
+  lab=["Ingredientes da assadeira<small>chocolate, manteiga, açúcar, ovos, farinha e cacau</small>","Embalagens (saquinho ou caixinha) e etiquetas","Gás do forno","Pedaços que a assadeira rende"],
+  vals=[48,16,3,20,2,15,5,20],
+  art="""<h2>Exemplo resolvido: 1 assadeira de 20 x 30 cm, 20 pedaços</h2>
+<p>Os números abaixo são os que já vêm preenchidos na calculadora. São um <b>exemplo</b> com preços de mercado comuns (estimativa nossa): troque pelos valores das suas notas.</p>
+<ul>
+<li><b>Ingredientes:</b> R$ 48,00 (chocolate meio amargo 400 g R$ 24,00, manteiga 200 g R$ 12,00, 4 ovos R$ 4,00, açúcar R$ 3,00, farinha e cacau R$ 5,00).</li>
+<li><b>Rendimento:</b> 20 pedaços de cerca de 6 x 5 cm.</li>
+<li><b>Embalagem:</b> 20 saquinhos ou caixinhas com etiqueta a R$ 0,80 = R$ 16,00. <b>Gás:</b> cerca de 35 min de forno, R$ 3,00.</li>
+<li><b>Tempo:</b> 2 h de trabalho (derreter, misturar, assar, esfriar, cortar e embalar), a R$ 15 por hora = R$ 30,00.</li>
+<li><b>Taxa da maquininha:</b> 5%. <b>Lucro do negócio:</b> 20%.</li>
+</ul>
+<p><b>A conta por pedaço:</b> material = (48,00 + 16,00 + 3,00) ÷ 20 = R$ 3,35; tempo = 30,00 ÷ 20 = R$ 1,50; custo = R$ 4,85.<br>
+Preço = 4,85 ÷ (1 − 0,05 − 0,20) = 4,85 ÷ 0,75 = <b>R$ 6,47 o pedaço</b>.<br>
+Abaixo de R$ 5,11 (4,85 ÷ 0,95) você não paga nem o material e as suas horas depois da taxa.</p>
+<h2>Caixa de presente</h2>
+<p>Uma caixa com 4 pedaços sai por cerca de <b>R$ 25,88</b>. Se a caixa de presente custa mais que os saquinhos, some a diferença no campo de embalagem e troque o rendimento para o número de caixas.</p>
+<h2>Erros comuns</h2>
+<p><b>Usar o preço do chocolate em promoção como se fosse sempre.</b> Faça a conta com o preço que você paga normalmente; promoção vira lucro extra.</p>
+<p><b>Esquecer as beiradas.</b> Se você corta as bordas e não vende, a assadeira rende menos pedaços: ponha no rendimento o que sobra para vender.</p>
+<p><b>Cobrar o mesmo por pedaços de tamanhos diferentes.</b> Defina o tamanho (ex.: 6 x 5 cm) e corte sempre igual.</p>
+<h2>Perguntas frequentes</h2>
+<p><b>Quanto cobrar por um brownie?</b> Faça a conta com os seus custos. No exemplo, R$ 6,47 o pedaço; com chocolate mais barato ou pedaços menores, o preço cai.</p>
+<p><b>Brownie dura quanto tempo?</b> Bem embalado e longe do calor, costuma durar alguns dias. Escreva a data de fabricação na etiqueta.</p>
+<p><b>Quanto vale a minha hora?</b> Divida quanto quer ganhar no mês pelas horas que trabalha. Ex.: R$ 2.000 ÷ 120 h ≈ R$ 16,67 por hora.</p>
+<h2>Outras calculadoras</h2>
+<p><a href="/precifica/trufa/">Preço de trufa</a> · <a href="/precifica/pao-de-mel/">Preço de pão de mel</a> · <a href="/precifica/pudim/">Preço de pudim</a></p>"""),
+ dict(slug="torta-de-limao",title="Quanto cobrar por torta de limão: calculadora",
+  desc="Vai vender torta de limão no Natal ou por encomenda? Calcule o preço da torta inteira e da fatia: ingredientes, embalagem, gás, seu tempo e taxas.",
+  h1="Quanto cobrar por torta de limão?",
+  sub="Torta de limão é sobremesa certa na ceia e vende o ano todo. Preencha os custos de <b>uma fornada</b> e quantas tortas ela rende. No exemplo, cada torta de 24 cm sai por <b>R$ 69,33</b> (cerca de R$ 6,93 a fatia).",
+  lab=["Ingredientes da fornada<small>biscoito, manteiga, leite condensado, creme de leite, limão e merengue</small>","Embalagens (base e tampa) e etiquetas","Gás do forno","Tortas que a fornada rende"],
+  vals=[56,14,4,2,2,15,5,20],
+  art="""<h2>Exemplo resolvido: 2 tortas de 24 cm</h2>
+<p>Os números abaixo são os que já vêm preenchidos na calculadora. São um <b>exemplo</b> com preços de mercado comuns (estimativa nossa): troque pelos valores das suas notas.</p>
+<ul>
+<li><b>Ingredientes:</b> R$ 56,00 (biscoito 400 g R$ 10,00, manteiga 200 g R$ 12,00, 2 leites condensados R$ 14,00, 2 cremes de leite R$ 8,00, limões R$ 6,00, ovos e açúcar do merengue R$ 6,00).</li>
+<li><b>Rendimento:</b> 2 tortas de 24 cm, cerca de 10 fatias cada.</li>
+<li><b>Embalagem:</b> 2 bases com tampa e etiqueta a R$ 7,00 = R$ 14,00. <b>Gás:</b> base e merengue no forno, R$ 4,00.</li>
+<li><b>Tempo:</b> 2 h de trabalho (base, creme, merengue, montar e embalar), a R$ 15 por hora = R$ 30,00.</li>
+<li><b>Taxa da maquininha:</b> 5%. <b>Lucro do negócio:</b> 20%.</li>
+</ul>
+<p><b>A conta por torta:</b> material = (56,00 + 14,00 + 4,00) ÷ 2 = R$ 37,00; tempo = 30,00 ÷ 2 = R$ 15,00; custo = R$ 52,00.<br>
+Preço = 52,00 ÷ (1 − 0,05 − 0,20) = 52,00 ÷ 0,75 = <b>R$ 69,33 a torta</b>.<br>
+Abaixo de R$ 54,74 (52,00 ÷ 0,95) você não paga nem o material e as suas horas depois da taxa.</p>
+<h2>Preço da fatia</h2>
+<p>Cortando em 10 fatias, cada uma sai por cerca de <b>R$ 6,93</b>. Para vender em fatias, ponha no rendimento o total de fatias da fornada (ex.: 20) e some os potinhos no campo de embalagem.</p>
+<h2>Erros comuns</h2>
+<p><b>Esquecer o merengue na conta.</b> Ovos, açúcar e gás do merengue somam; ponha tudo nos ingredientes.</p>
+<p><b>Usar o preço do limão na safra o ano todo.</b> O limão varia muito; faça a conta com o preço do mês.</p>
+<p><b>Não cobrar a embalagem de encomenda.</b> Base com tampa para levar custa caro: ela entra no preço.</p>
+<h2>Perguntas frequentes</h2>
+<p><b>Quanto cobrar por uma torta de limão?</b> Faça a conta com os seus custos. No exemplo, R$ 69,33 a torta de 24 cm; com forma menor ou ingredientes mais baratos, o preço cai.</p>
+<p><b>Torta de limão dura quanto tempo?</b> Na geladeira, costuma durar poucos dias. Escreva a data de fabricação e "manter refrigerado" na etiqueta.</p>
+<p><b>Quanto vale a minha hora?</b> Divida quanto quer ganhar no mês pelas horas que trabalha. Ex.: R$ 2.000 ÷ 120 h ≈ R$ 16,67 por hora.</p>
+<h2>Outras calculadoras</h2>
+<p><a href="/precifica/pudim/">Preço de pudim</a> · <a href="/precifica/brownie/">Preço de brownie</a> · <a href="/precifica/pave/">Preço de pavê</a></p>"""),
  dict(slug="bolo-de-pote",title="Quanto cobrar por bolo de pote: calculadora grátis",
   desc="Calcule o preço do bolo de pote: massa, recheio, pote, colher, gás, seu tempo e taxas. Grátis e sem cadastro.",
   h1="Quanto cobrar por bolo de pote?",
@@ -631,7 +721,7 @@ SOBRE_BODY=f"""<body>
 <h2>Use no seu site ou blog</h2>
 <p>Tem um blog de receitas, uma loja ou um site de artesanato? Pode colocar uma calculadora do Precifica nele, de graça. Escolha a calculadora, copie o código e cole no seu site (no WordPress, use o bloco "HTML personalizado").</p>
 <label><span>Calculadora</span><select id="embSel" style="padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-size:1rem;max-width:200px">
-<option value="">Calculadora geral de preço</option><option value="brigadeiro/">Brigadeiro</option><option value="bolo-de-pote/">Bolo de pote</option><option value="panetone/">Panetone</option><option value="cesta-de-natal/">Cesta de Natal</option><option value="croche/">Crochê</option><option value="bijuteria/">Bijuteria</option><option value="shopee/">Shopee</option><option value="quantos-salgados/">Salgados para festa</option><option value="docinhos-e-bolo/">Doces e bolo para festa</option><option value="festa-de-ano-novo/">Festa de Ano Novo</option><option value="ceia-de-natal/">Ceia de Natal</option><option value="pave/">Pavê de Natal</option><option value="rabanada/">Rabanada</option><option value="pao-de-mel/">Pão de mel</option><option value="trufa/">Trufa</option><option value="biscoito-de-natal/">Biscoito de Natal</option><option value="salpicao/">Salpicão</option><option value="farofa-de-natal/">Farofa de Natal</option><option value="pernil-assado/">Pernil assado</option>
+<option value="">Calculadora geral de preço</option><option value="brigadeiro/">Brigadeiro</option><option value="bolo-de-pote/">Bolo de pote</option><option value="panetone/">Panetone</option><option value="cesta-de-natal/">Cesta de Natal</option><option value="croche/">Crochê</option><option value="bijuteria/">Bijuteria</option><option value="shopee/">Shopee</option><option value="quantos-salgados/">Salgados para festa</option><option value="docinhos-e-bolo/">Doces e bolo para festa</option><option value="festa-de-ano-novo/">Festa de Ano Novo</option><option value="ceia-de-natal/">Ceia de Natal</option><option value="pave/">Pavê de Natal</option><option value="rabanada/">Rabanada</option><option value="pao-de-mel/">Pão de mel</option><option value="trufa/">Trufa</option><option value="biscoito-de-natal/">Biscoito de Natal</option><option value="salpicao/">Salpicão</option><option value="farofa-de-natal/">Farofa de Natal</option><option value="pernil-assado/">Pernil assado</option><option value="pudim/">Pudim</option><option value="brownie/">Brownie</option><option value="torta-de-limao/">Torta de limão</option>
 </select></label>
 <textarea id="embCod" readonly rows="5" style="width:100%;margin-top:8px;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:13px/1.4 ui-monospace,Consolas,monospace"></textarea>
 <div class="btns"><button type="button" onclick="copiarEmb()">Copiar código</button><span id="embOk" class="good" style="align-self:center"></span></div>
@@ -1105,7 +1195,7 @@ CEIA_BODY=f"""<body>
 <p><b>Quanto de carne por pessoa na ceia de Natal?</b> De 150 a 250 g de carne servida por adulto, somando todas as carnes. Ave inteira com osso pede mais.</p>
 <p><b>Quanto de arroz para 20 pessoas?</b> 20 × 50 g = 1 kg de arroz cru.</p>
 <p><b>Quanto custa uma ceia de Natal por pessoa?</b> No exemplo, cerca de R$ 29 por pessoa. Muda muito com a carne e a bebida: troque os preços e veja na hora.</p>
-<p><b>Vai vender doces ou pratos de Natal?</b> Use a <a href="/precifica/">calculadora de preço</a> para cobrar sem prejuízo, ou as de <a href="/precifica/panetone/">panetone</a>, <a href="/precifica/pave/">pavê</a>, <a href="/precifica/rabanada/">rabanada</a>, <a href="/precifica/salpicao/">salpicão</a>, <a href="/precifica/farofa-de-natal/">farofa</a> e <a href="/precifica/pernil-assado/">pernil assado</a>.</p>
+<p><b>Vai vender doces ou pratos de Natal?</b> Use a <a href="/precifica/">calculadora de preço</a> para cobrar sem prejuízo, ou as de <a href="/precifica/panetone/">panetone</a>, <a href="/precifica/pave/">pavê</a>, <a href="/precifica/rabanada/">rabanada</a>, <a href="/precifica/salpicao/">salpicão</a>, <a href="/precifica/farofa-de-natal/">farofa</a>, <a href="/precifica/pernil-assado/">pernil assado</a>, <a href="/precifica/pudim/">pudim</a> e <a href="/precifica/torta-de-limao/">torta de limão</a>.</p>
 <h2>Outras calculadoras</h2>
 <p><a href="/precifica/festa-de-ano-novo/">Festa de Ano Novo</a> · <a href="/precifica/cesta-de-natal/">Preço de cesta de Natal</a> · <a href="/precifica/panetone/">Preço de panetone caseiro</a></p>
 </article>
