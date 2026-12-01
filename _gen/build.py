@@ -290,7 +290,7 @@ Abaixo de R$ 2,78 cada (2,64 ÷ 0,95) você não paga nem o material e as suas h
 <p><b>Trufa precisa de geladeira?</b> Depende do recheio. Recheio com creme de leite fresco dura menos: escreva a validade e como guardar na etiqueta.</p>
 <p><b>Quanto vale a minha hora?</b> Divida quanto quer ganhar no mês pelas horas que trabalha. Ex.: R$ 2.000 ÷ 120 h ≈ R$ 16,67 por hora.</p>
 <h2>Outras calculadoras</h2>
-<p><a href="/precifica/pao-de-mel/">Preço de pão de mel</a> · <a href="/precifica/brigadeiro/">Preço de brigadeiro</a> · <a href="/precifica/cesta-de-natal/">Preço de cesta de Natal</a> · <a href="/precifica/brownie/">Preço de brownie</a></p>"""),
+<p><a href="/precifica/pao-de-mel/">Preço de pão de mel</a> · <a href="/precifica/brigadeiro/">Preço de brigadeiro</a> · <a href="/precifica/cesta-de-natal/">Preço de cesta de Natal</a> · <a href="/precifica/brownie/">Preço de brownie</a> · <a href="/precifica/bombom/">Preço de bombom</a></p>"""),
  dict(slug="biscoito-de-natal",title="Preço de biscoito de Natal: calculadora grátis",
   desc="Vai vender biscoito amanteigado ou decorado no Natal? Calcule o preço por unidade e por saquinho: ingredientes, glacê, embalagem, gás e seu tempo.",
   h1="Quanto cobrar por biscoito de Natal?",
@@ -378,7 +378,7 @@ Abaixo de R$ 15,44 o pote (14,67 ÷ 0,95) você não paga nem o material e as su
 <p><b>Quanto tempo a farofa dura?</b> Bem fechada e longe da umidade, alguns dias. Escreva na etiqueta a data de preparo e a validade que você garante.</p>
 <p><b>Quanto vale a minha hora?</b> Divida quanto quer ganhar no mês pelas horas que trabalha. Ex.: R$ 2.000 ÷ 120 h ≈ R$ 16,67 por hora.</p>
 <h2>Outras calculadoras</h2>
-<p><a href="/precifica/ceia-de-natal/">Quanto comprar para a ceia de Natal</a> · <a href="/precifica/salpicao/">Preço de salpicão</a> · <a href="/precifica/rabanada/">Preço de rabanada</a></p>"""),
+<p><a href="/precifica/ceia-de-natal/">Quanto comprar para a ceia de Natal</a> · <a href="/precifica/salpicao/">Preço de salpicão</a> · <a href="/precifica/rabanada/">Preço de rabanada</a> · <a href="/precifica/marmita/">Preço de marmita</a></p>"""),
  dict(slug="pernil-assado",title="Quanto cobrar por pernil assado: calculadora",
   desc="Vai vender pernil assado para o Natal? Calcule o preço do pernil inteiro e do quilo: carne, tempero, bandeja, gás do forno, seu tempo e taxas.",
   h1="Quanto cobrar por pernil assado?",
@@ -497,6 +497,99 @@ Abaixo de R$ 54,74 (52,00 ÷ 0,95) você não paga nem o material e as suas hora
 <p><b>Quanto vale a minha hora?</b> Divida quanto quer ganhar no mês pelas horas que trabalha. Ex.: R$ 2.000 ÷ 120 h ≈ R$ 16,67 por hora.</p>
 <h2>Outras calculadoras</h2>
 <p><a href="/precifica/pudim/">Preço de pudim</a> · <a href="/precifica/brownie/">Preço de brownie</a> · <a href="/precifica/pave/">Preço de pavê</a></p>"""),
+ dict(slug="marmita",title="Quanto cobrar por marmita: calculadora grátis",
+  desc="Vai vender marmita para fazer renda extra? Calcule o preço de cada uma: arroz, feijão, carne, legumes, embalagem, gás, seu tempo e taxas. Grátis.",
+  h1="Quanto cobrar por marmita?",
+  sub="Marmita é uma das rendas extras mais procuradas: vende o ano todo, para vizinhos, obras e escritórios. Preencha os custos de <b>um lote</b> e quantas marmitas ele rende. No exemplo, cada marmita sai por <b>R$ 19,73</b>.",
+  lab=["Ingredientes do lote<small>arroz, feijão, carne ou frango, legumes, salada, óleo e temperos</small>","Embalagens (marmitex com tampa), talheres e etiquetas","Gás do fogão e do forno","Marmitas que o lote rende"],
+  vals=[85,12,6,10,3,15,5,20],
+  art="""<h2>Exemplo resolvido: lote de 10 marmitas de cerca de 500 g</h2>
+<p>Os números abaixo são os que já vêm preenchidos na calculadora. São um <b>exemplo</b> com preços de mercado comuns (estimativa nossa): troque pelos valores das suas notas.</p>
+<ul>
+<li><b>Ingredientes:</b> R$ 85,00 (frango 1,5 kg R$ 30,00, arroz 1 kg R$ 6,00, feijão 500 g R$ 5,00, legumes e salada R$ 22,00, farofa ou macarrão R$ 8,00, óleo, alho, cebola e temperos R$ 14,00).</li>
+<li><b>Rendimento:</b> 10 marmitas de cerca de 500 g (arroz, feijão, mistura, legume e salada).</li>
+<li><b>Embalagem:</b> 10 marmitex de alumínio ou plástico com tampa, talher e etiqueta a R$ 1,20 = R$ 12,00. <b>Gás:</b> R$ 6,00 (fogão por cerca de 2 h e um pouco de forno).</li>
+<li><b>Tempo:</b> 3 h de trabalho (pré-preparo, cozinhar, montar, fechar e etiquetar), a R$ 15 por hora = R$ 45,00.</li>
+<li><b>Taxa da maquininha ou Pix com taxa:</b> 5%. <b>Lucro do negócio:</b> 20%.</li>
+</ul>
+<p><b>A conta por marmita:</b> material = (85,00 + 12,00 + 6,00) ÷ 10 = R$ 10,30; tempo = 45,00 ÷ 10 = R$ 4,50; custo = R$ 14,80.<br>
+Preço = 14,80 ÷ (1 − 0,05 − 0,20) = 14,80 ÷ 0,75 = <b>R$ 19,73 a marmita</b>.<br>
+Abaixo de R$ 15,58 (14,80 ÷ 0,95) você não paga nem o material e as suas horas depois da taxa.</p>
+<h2>Pacote da semana</h2>
+<p>Muita gente compra 5 marmitas de uma vez (segunda a sexta). No exemplo, 5 marmitas saem por cerca de <b>R$ 98,67</b>. Se quiser dar desconto no pacote, tire do lucro, nunca do custo: com 10% de lucro em vez de 20%, cada uma sai por R$ 17,41 (14,80 ÷ 0,85).</p>
+<h2>Vender por aplicativo</h2>
+<p>No iFood e em outros aplicativos a comissão é bem maior que a da maquininha, e o preço precisa subir para o lucro não sumir. Faça a conta com a taxa do seu plano na <a href="/precifica/ifood/">calculadora de preço para iFood</a>.</p>
+<h2>Erros comuns</h2>
+<p><b>Não pesar a porção.</b> Se uma marmita leva 150 g de frango e outra 250 g, o lote rende menos que o previsto. Pese a mistura e use sempre a mesma concha.</p>
+<p><b>Esquecer a embalagem e o talher.</b> Marmitex, tampa, talher, guardanapo e etiqueta somam mais de R$ 1 por marmita: entram no custo.</p>
+<p><b>Cobrar o mesmo com carne mais cara.</b> Bife, costela ou peixe custam bem mais que frango: faça um preço para cada cardápio ou um "dia especial" mais caro.</p>
+<h2>Perguntas frequentes</h2>
+<p><b>Quanto cobrar por uma marmita?</b> Faça a conta com os seus custos. No exemplo, R$ 19,73 a marmita de 500 g com frango; com carne vermelha o preço sobe, com ovo ou linguiça cai.</p>
+<p><b>Preciso de licença para vender marmita?</b> Para vender com regularidade, o comum é abrir um MEI e seguir as regras da vigilância sanitária da sua cidade (cozinha limpa, comida bem guardada, validade na etiqueta). Confira na prefeitura.</p>
+<p><b>Quanto tempo a marmita dura?</b> Na geladeira, o comum é consumir em poucos dias; congelada, dura bem mais. Escreva na etiqueta a data de preparo e como guardar.</p>
+<p><b>Quanto vale a minha hora?</b> Divida quanto quer ganhar no mês pelas horas que trabalha. Ex.: R$ 2.000 ÷ 120 h ≈ R$ 16,67 por hora.</p>
+<h2>Outras calculadoras</h2>
+<p><a href="/precifica/ifood/">Preço para iFood</a> · <a href="/precifica/quantos-salgados/">Quantos salgados por pessoa</a> · <a href="/precifica/pernil-assado/">Preço de pernil assado</a> · <a href="/precifica/torta-salgada/">Preço de torta salgada</a></p>"""),
+ dict(slug="bombom",title="Quanto cobrar por bombom recheado: calculadora",
+  desc="Vai vender bombom recheado no Natal ou na Páscoa? Calcule o preço de cada um: chocolate, recheio, forminha, embalagem, seu tempo e taxas. Grátis.",
+  h1="Quanto cobrar por bombom recheado?",
+  sub="Bombom recheado vende muito em caixinha de presente, no Natal e o ano todo. Preencha os custos de <b>um lote</b> e quantos bombons ele rende. No exemplo, cada bombom sai por <b>R$ 4,83</b>.",
+  lab=["Ingredientes do lote<small>chocolate, leite condensado, creme de leite, leite em pó, manteiga</small>","Forminhas, papel e caixinhas","Gás do fogão","Bombons que o lote rende"],
+  vals=[85,12,3,40,3,15,5,20],
+  art="""<h2>Exemplo resolvido: lote de 40 bombons de cerca de 25 g</h2>
+<p>Os números abaixo são os que já vêm preenchidos na calculadora. São um <b>exemplo</b> com preços de mercado comuns (estimativa nossa): troque pelos valores das suas notas.</p>
+<ul>
+<li><b>Ingredientes:</b> R$ 85,00 (chocolate ao leite para cobertura 1 kg R$ 45,00, 2 leites condensados R$ 14,00, 2 cremes de leite R$ 8,00, leite em pó 200 g R$ 12,00, manteiga e essência R$ 6,00).</li>
+<li><b>Rendimento:</b> 40 bombons de cerca de 25 g, com casca de chocolate e recheio cremoso.</li>
+<li><b>Embalagem:</b> 40 forminhas e papel chumbo a R$ 0,30 = R$ 12,00. <b>Gás:</b> R$ 3,00 (recheio no fogão e banho-maria).</li>
+<li><b>Tempo:</b> 3 h de trabalho (recheio, temperar o chocolate, encher as forminhas, desenformar e embrulhar), a R$ 15 por hora = R$ 45,00.</li>
+<li><b>Taxa da maquininha ou Pix com taxa:</b> 5%. <b>Lucro do negócio:</b> 20%.</li>
+</ul>
+<p><b>A conta por bombom:</b> material = (85,00 + 12,00 + 3,00) ÷ 40 = R$ 2,50; tempo = 45,00 ÷ 40 = R$ 1,13; custo = R$ 3,63 (R$ 3,625).<br>
+Preço = 3,625 ÷ (1 − 0,05 − 0,20) = 3,625 ÷ 0,75 = <b>R$ 4,83 o bombom</b>.<br>
+Abaixo de R$ 3,82 (3,625 ÷ 0,95) você não paga nem o material e as suas horas depois da taxa.</p>
+<h2>Caixinha de presente</h2>
+<p>No Natal o bombom vende mais em caixa. No exemplo, uma caixa com 6 sai por cerca de <b>R$ 29,00</b>, mais o custo da caixa e da fita. Some a caixa (ex.: R$ 3,00) ao custo antes de dividir: (6 × 3,625 + 3,00) ÷ 0,75 = R$ 33,00 a caixa pronta.</p>
+<h2>Erros comuns</h2>
+<p><b>Usar o preço do chocolate nobre e cobrar como cobertura fracionada.</b> Chocolate nobre custa bem mais: troque o valor do quilo na conta e o preço sobe.</p>
+<p><b>Não contar as perdas.</b> Casca que quebra e bombom que fica feio não vendem. Se perde 2 de 40, ponha 38 no rendimento.</p>
+<p><b>Esquecer a embalagem de presente.</b> Caixa, fita e cartão podem custar mais que dois bombons: entram no preço da caixa.</p>
+<h2>Perguntas frequentes</h2>
+<p><b>Quanto cobrar por um bombom recheado?</b> Faça a conta com os seus custos. No exemplo, R$ 4,83 o bombom de 25 g com chocolate de cobertura; com chocolate nobre ou recheio de fruta o preço sobe.</p>
+<p><b>Bombom precisa de geladeira?</b> Recheio cremoso dura menos fora da geladeira, ainda mais no calor. Escreva na etiqueta a data de preparo e como guardar.</p>
+<p><b>Quanto vale a minha hora?</b> Divida quanto quer ganhar no mês pelas horas que trabalha. Ex.: R$ 2.000 ÷ 120 h ≈ R$ 16,67 por hora.</p>
+<h2>Outras calculadoras</h2>
+<p><a href="/precifica/trufa/">Preço de trufa</a> · <a href="/precifica/cesta-de-natal/">Preço de cesta de Natal</a> · <a href="/precifica/brigadeiro/">Preço de brigadeiro</a></p>"""),
+ dict(slug="torta-salgada",title="Quanto cobrar por torta salgada: calculadora grátis",
+  desc="Vai vender torta salgada de frango? Calcule o preço da torta inteira e da fatia: recheio, massa, forma, gás, seu tempo e taxas. Grátis, sem cadastro.",
+  h1="Quanto cobrar por torta salgada?",
+  sub="Torta salgada vende inteira para festa e em fatia no dia a dia. Preencha os custos de <b>um lote</b> e quantas tortas ele rende. No exemplo, cada torta sai por <b>R$ 83,67</b> (cerca de R$ 6,97 a fatia).",
+  lab=["Ingredientes do lote<small>frango, farinha, ovos, leite, óleo, requeijão, milho, azeitona, queijo e temperos</small>","Formas descartáveis com tampa e etiquetas","Gás do fogão e do forno","Tortas que o lote rende"],
+  vals=[72,10,6,2,2.5,15,5,20],
+  art="""<h2>Exemplo resolvido: 2 tortas de frango de 30 × 20 cm</h2>
+<p>Os números abaixo são os que já vêm preenchidos na calculadora. São um <b>exemplo</b> com preços de mercado comuns (estimativa nossa): troque pelos valores das suas notas.</p>
+<ul>
+<li><b>Ingredientes:</b> R$ 72,00 (peito de frango 1 kg R$ 20,00, farinha, ovos, leite e óleo da massa R$ 15,00, requeijão R$ 10,00, milho, ervilha e azeitona R$ 12,00, queijo, cebola, alho e temperos R$ 15,00).</li>
+<li><b>Rendimento:</b> 2 tortas de 30 × 20 cm, cerca de 12 fatias cada.</li>
+<li><b>Embalagem:</b> 2 formas descartáveis com tampa e etiqueta a R$ 5,00 = R$ 10,00. <b>Gás:</b> R$ 6,00 (recheio no fogão e cerca de 50 min de forno).</li>
+<li><b>Tempo:</b> 2 h 30 de trabalho (cozinhar e desfiar o frango, fazer a massa, montar, assar e embalar), a R$ 15 por hora = R$ 37,50.</li>
+<li><b>Taxa da maquininha ou Pix com taxa:</b> 5%. <b>Lucro do negócio:</b> 20%.</li>
+</ul>
+<p><b>A conta por torta:</b> material = (72,00 + 10,00 + 6,00) ÷ 2 = R$ 44,00; tempo = 37,50 ÷ 2 = R$ 18,75; custo = R$ 62,75.<br>
+Preço = 62,75 ÷ (1 − 0,05 − 0,20) = 62,75 ÷ 0,75 = <b>R$ 83,67 a torta</b> (R$ 6,97 a fatia, se cortar em 12).<br>
+Abaixo de R$ 66,05 (62,75 ÷ 0,95) você não paga nem o material e as suas horas depois da taxa.</p>
+<h2>Inteira ou em fatia</h2>
+<p>Vender em fatia dá mais trabalho (embalar uma a uma) e sobra no fim do dia. Se vender em fatia, ponha o custo de cada embalagem individual e conte as fatias que sobram como perda: com 10 fatias vendidas de 12, a fatia precisa custar R$ 8,37 (83,67 ÷ 10).</p>
+<h2>Erros comuns</h2>
+<p><b>Rechear pouco para baratear.</b> Torta com pouco recheio não volta a vender. Mantenha o recheio e ajuste o preço.</p>
+<p><b>Usar o mesmo preço para recheios caros.</b> Palmito, camarão e bacalhau custam bem mais que frango: faça uma conta para cada sabor.</p>
+<p><b>Esquecer a forma descartável.</b> Forma com tampa custa alguns reais: entra no custo de cada torta.</p>
+<h2>Perguntas frequentes</h2>
+<p><b>Quanto cobrar por uma torta salgada de frango?</b> Faça a conta com os seus custos. No exemplo, R$ 83,67 a torta de 30 × 20 cm; com palmito ou camarão o preço sobe.</p>
+<p><b>Quantas pessoas serve uma torta de 30 × 20?</b> Cerca de 12 fatias médias. Numa festa com outros salgados, serve mais gente; veja <a href="/precifica/quantos-salgados/">quantos salgados por pessoa</a>.</p>
+<p><b>Quanto vale a minha hora?</b> Divida quanto quer ganhar no mês pelas horas que trabalha. Ex.: R$ 2.000 ÷ 120 h ≈ R$ 16,67 por hora.</p>
+<h2>Outras calculadoras</h2>
+<p><a href="/precifica/marmita/">Preço de marmita</a> · <a href="/precifica/quantos-salgados/">Quantos salgados por pessoa</a> · <a href="/precifica/ifood/">Preço para iFood</a></p>"""),
  dict(slug="bolo-de-pote",title="Quanto cobrar por bolo de pote: calculadora grátis",
   desc="Calcule o preço do bolo de pote: massa, recheio, pote, colher, gás, seu tempo e taxas. Grátis e sem cadastro.",
   h1="Quanto cobrar por bolo de pote?",
@@ -721,7 +814,7 @@ SOBRE_BODY=f"""<body>
 <h2>Use no seu site ou blog</h2>
 <p>Tem um blog de receitas, uma loja ou um site de artesanato? Pode colocar uma calculadora do Precifica nele, de graça. Escolha a calculadora, copie o código e cole no seu site (no WordPress, use o bloco "HTML personalizado").</p>
 <label><span>Calculadora</span><select id="embSel" style="padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-size:1rem;max-width:200px">
-<option value="">Calculadora geral de preço</option><option value="brigadeiro/">Brigadeiro</option><option value="bolo-de-pote/">Bolo de pote</option><option value="panetone/">Panetone</option><option value="cesta-de-natal/">Cesta de Natal</option><option value="croche/">Crochê</option><option value="bijuteria/">Bijuteria</option><option value="shopee/">Shopee</option><option value="quantos-salgados/">Salgados para festa</option><option value="docinhos-e-bolo/">Doces e bolo para festa</option><option value="festa-de-ano-novo/">Festa de Ano Novo</option><option value="ceia-de-natal/">Ceia de Natal</option><option value="pave/">Pavê de Natal</option><option value="rabanada/">Rabanada</option><option value="pao-de-mel/">Pão de mel</option><option value="trufa/">Trufa</option><option value="biscoito-de-natal/">Biscoito de Natal</option><option value="salpicao/">Salpicão</option><option value="farofa-de-natal/">Farofa de Natal</option><option value="pernil-assado/">Pernil assado</option><option value="pudim/">Pudim</option><option value="brownie/">Brownie</option><option value="torta-de-limao/">Torta de limão</option>
+<option value="">Calculadora geral de preço</option><option value="brigadeiro/">Brigadeiro</option><option value="bolo-de-pote/">Bolo de pote</option><option value="panetone/">Panetone</option><option value="cesta-de-natal/">Cesta de Natal</option><option value="croche/">Crochê</option><option value="bijuteria/">Bijuteria</option><option value="shopee/">Shopee</option><option value="quantos-salgados/">Salgados para festa</option><option value="docinhos-e-bolo/">Doces e bolo para festa</option><option value="festa-de-ano-novo/">Festa de Ano Novo</option><option value="ceia-de-natal/">Ceia de Natal</option><option value="pave/">Pavê de Natal</option><option value="rabanada/">Rabanada</option><option value="pao-de-mel/">Pão de mel</option><option value="trufa/">Trufa</option><option value="biscoito-de-natal/">Biscoito de Natal</option><option value="salpicao/">Salpicão</option><option value="farofa-de-natal/">Farofa de Natal</option><option value="pernil-assado/">Pernil assado</option><option value="pudim/">Pudim</option><option value="brownie/">Brownie</option><option value="torta-de-limao/">Torta de limão</option><option value="marmita/">Marmita</option><option value="bombom/">Bombom</option><option value="torta-salgada/">Torta salgada</option>
 </select></label>
 <textarea id="embCod" readonly rows="5" style="width:100%;margin-top:8px;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:13px/1.4 ui-monospace,Consolas,monospace"></textarea>
 <div class="btns"><button type="button" onclick="copiarEmb()">Copiar código</button><span id="embOk" class="good" style="align-self:center"></span></div>
@@ -835,7 +928,7 @@ SALG_BODY=f"""<body>
 <p><b>E se o salgado for grande?</b> O salgado de festa costuma ser pequeno, de uma ou duas mordidas. Se for maior (tamanho de lanchonete), conte menos por pessoa.</p>
 <p><b>Quanto cobrar pelo cento de salgado?</b> Depende dos seus custos. A <a href="/precifica/">calculadora de preço</a> soma ingredientes, óleo, embalagem, gás, o seu tempo e a taxa, e mostra o preço por unidade; multiplique por 100.</p>
 <h2>Outras calculadoras</h2>
-<p><a href="/precifica/docinhos-e-bolo/">Quantos docinhos e quanto bolo</a> · <a href="/precifica/">Preço do cento de salgado</a> · <a href="/precifica/brigadeiro/">Quanto cobrar por brigadeiro</a> · <a href="/precifica/bolo-de-pote/">Preço de bolo de pote</a></p>
+<p><a href="/precifica/docinhos-e-bolo/">Quantos docinhos e quanto bolo</a> · <a href="/precifica/">Preço do cento de salgado</a> · <a href="/precifica/brigadeiro/">Quanto cobrar por brigadeiro</a> · <a href="/precifica/bolo-de-pote/">Preço de bolo de pote</a> · <a href="/precifica/torta-salgada/">Preço de torta salgada</a></p>
 </article>
 {FOOTER}
 </main>
