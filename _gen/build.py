@@ -260,7 +260,7 @@ Abaixo de R$ 4,32 cada (4,10 ÷ 0,95) você não paga nem o material e as suas h
 <p><b>Pão de mel dura quanto tempo?</b> Bem banhado e fechado no saquinho, costuma durar alguns dias fora da geladeira; por isso dá para produzir antes do Natal. Escreva a validade na etiqueta.</p>
 <p><b>Quanto vale a minha hora?</b> Divida quanto quer ganhar no mês pelas horas que trabalha. Ex.: R$ 2.000 ÷ 120 h ≈ R$ 16,67 por hora.</p>
 <h2>Outras calculadoras</h2>
-<p><a href="/precifica/panetone/">Preço de panetone caseiro</a> · <a href="/precifica/rabanada/">Preço de rabanada</a> · <a href="/precifica/cesta-de-natal/">Preço de cesta de Natal</a></p>"""),
+<p><a href="/precifica/panetone/">Preço de panetone caseiro</a> · <a href="/precifica/rabanada/">Preço de rabanada</a> · <a href="/precifica/cesta-de-natal/">Preço de cesta de Natal</a> · <a href="/precifica/biscoito-de-natal/">Preço de biscoito de Natal</a></p>"""),
  dict(slug="trufa",title="Quanto cobrar por trufa: calculadora grátis",
   desc="Vai vender trufa no Natal? Calcule o preço por unidade e por caixa: chocolate, recheio, papel, forminha, gás, seu tempo e taxas. Grátis.",
   h1="Quanto cobrar por trufa de chocolate?",
@@ -290,7 +290,7 @@ Abaixo de R$ 2,78 cada (2,64 ÷ 0,95) você não paga nem o material e as suas h
 <p><b>Trufa precisa de geladeira?</b> Depende do recheio. Recheio com creme de leite fresco dura menos: escreva a validade e como guardar na etiqueta.</p>
 <p><b>Quanto vale a minha hora?</b> Divida quanto quer ganhar no mês pelas horas que trabalha. Ex.: R$ 2.000 ÷ 120 h ≈ R$ 16,67 por hora.</p>
 <h2>Outras calculadoras</h2>
-<p><a href="/precifica/pao-de-mel/">Preço de pão de mel</a> · <a href="/precifica/brigadeiro/">Preço de brigadeiro</a> · <a href="/precifica/cesta-de-natal/">Preço de cesta de Natal</a> · <a href="/precifica/brownie/">Preço de brownie</a> · <a href="/precifica/bombom/">Preço de bombom</a></p>"""),
+<p><a href="/precifica/pao-de-mel/">Preço de pão de mel</a> · <a href="/precifica/biscoito-de-natal/">Preço de biscoito de Natal</a> · <a href="/precifica/brigadeiro/">Preço de brigadeiro</a> · <a href="/precifica/cesta-de-natal/">Preço de cesta de Natal</a> · <a href="/precifica/brownie/">Preço de brownie</a> · <a href="/precifica/bombom/">Preço de bombom</a></p>"""),
  dict(slug="biscoito-de-natal",title="Preço de biscoito de Natal: calculadora grátis",
   desc="Vai vender biscoito amanteigado ou decorado no Natal? Calcule o preço por unidade e por saquinho: ingredientes, glacê, embalagem, gás e seu tempo.",
   h1="Quanto cobrar por biscoito de Natal?",
