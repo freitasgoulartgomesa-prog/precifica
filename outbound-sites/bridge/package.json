@@ -1,0 +1,13 @@
+{
+  "name": "wa-bridge",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Ponte local WhatsApp Web (Baileys) para o pipeline de outbound. Escuta só em 127.0.0.1.",
+  "main": "wa_bridge.js",
+  "scripts": { "start": "node wa_bridge.js" },
+  "dependencies": {
+    "@whiskeysockets/baileys": "6.7.18",
+    "pino": "9.5.0",
+    "qrcode-terminal": "0.12.0"
+  }
+}
